@@ -12,7 +12,20 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 - `images/`: the logo, icons and photos. The brand files (`name-changer-logo*.png`, `meta-cover.png`, `favicon.png` and so on) are kept here at full size.
 - `_originals/`: full-size testimonial photos (`kat.jpg`, `maxx.jpg`). Folders starting with `_` aren't published.
 - `sign-up.html`, `log-in.html`, `terms-conditions.html`: old addresses that now redirect to the home page, so old links still work.
+- `guides/`: the name change guides, built from `_guides/` (see below).
 - `404.html`, `robots.txt`, `sitemap.xml`: the not-found page and files for search engines.
+
+## Guides
+
+The guides at `/guides/` are written to be found on Google by people looking to change their name. Each one is checked against GOV.UK, links to its GOV.UK sources, and ends with a register-interest box.
+
+Don't edit the files in `guides/` directly. The text of each guide lives in `_guides/` (one file per guide, with its title, description and summary at the top), and `_guides/build.py` wraps them in the site's header, footer and search data. After changing a guide, or the header or footer in `index.html`, rebuild them all:
+
+```
+python3 _guides/build.py .
+```
+
+To add a guide, copy one of the files in `_guides/`, add its name to `ORDER` in `build.py`, rebuild, and add it to `sitemap.xml` and the Guides section of `index.html`. Fees and rules change, so check the guides against GOV.UK every few months and update the date in `build.py`.
 
 ## The register-interest form
 
