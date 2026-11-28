@@ -139,11 +139,14 @@
             <form
               id="register"
               class="register-form"
-              action="mailto:hello@namechanger.co.uk"
+              action="https://api.web3forms.com/submit"
               method="post"
-              enctype="text/plain"
-              data-endpoint=""
+              data-endpoint="https://api.web3forms.com/submit"
             >
+              <!-- Web3Forms emails each sign-up to hello@namechanger.co.uk. The key is meant to be public. -->
+              <input type="hidden" name="access_key" value="07763265-5c45-4324-95cb-16056125bbe5" />
+              <input type="hidden" name="subject" value="New Name Changer sign-up" />
+              <input type="hidden" name="from_name" value="Name Changer website" />
               <h2>Be first to know when we launch</h2>
               <div class="field">
                 <label for="r-name">First name</label>
@@ -163,9 +166,10 @@
                   <option>Something else</option>
                 </select>
               </div>
-              <!-- Spam trap: hidden from people, bots fill it in -->
+              <!-- Spam traps: hidden from people, bots fill them in -->
               <div class="trap" aria-hidden="true">
                 <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+                <input type="checkbox" name="botcheck" tabindex="-1" />
               </div>
               <button class="btn btn-primary" type="submit">Register my interest</button>
               <p class="small-print">

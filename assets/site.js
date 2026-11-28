@@ -5,8 +5,8 @@ const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 // Register-interest form.
-// If the form has a data-endpoint (a form service URL, e.g. Formspree), the details are sent there.
-// If not, it opens the visitor's email app with a pre-filled message to us.
+// The form's data-endpoint is Web3Forms, which emails each sign-up to hello@namechanger.co.uk.
+// Without an endpoint, it would open the visitor's email app with a pre-filled message instead.
 const form = document.getElementById("register");
 const CONTACT_EMAIL = "hello@namechanger.co.uk";
 
@@ -58,7 +58,10 @@ if (form) {
         body: data,
         headers: { Accept: "application/json" }
       });
-      if (!response.ok) throw new Error("Form service replied " + response.status);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) {
+        throw new Error("Form service replied " + response.status);
+      }
       form.reset();
       showStatus("Thanks! You're on the list. We'll email you as soon as Name Changer opens.");
     } catch (error) {

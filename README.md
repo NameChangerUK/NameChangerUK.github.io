@@ -29,15 +29,9 @@ To add a guide, copy one of the files in `_guides/`, add its name to `ORDER` in 
 
 ## The register-interest form
 
-Right now the form opens the visitor's email app with a message to hello@namechanger.co.uk, already filled in with their details. They have to press Send.
+Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to hello@namechanger.co.uk (log in there with that address to see or change the form). The form's access key is the hidden `access_key` field in `index.html`. It's meant to be public, as it only lets people send to that inbox.
 
-To collect sign-ups directly instead, create a form with a form service that accepts posts from your own HTML form (such as Formspree), then put its URL in the form's `data-endpoint` attribute in `index.html`:
-
-```html
-<form id="register" ... data-endpoint="https://formspree.io/f/your-form-id">
-```
-
-The page then sends the first name, email and reason to that service and shows a thank-you message. Add the service to the privacy policy when you do this.
+`assets/site.js` sends the form in the background and shows a thank-you message. If Web3Forms can't be reached, it asks the visitor to email hello@namechanger.co.uk instead. Two hidden fields catch spam bots. If you switch to another form service, change `action` and `data-endpoint` on the form and update the privacy policy, which names Web3Forms.
 
 ## Changing a photo
 
