@@ -1,0 +1,4 @@
+# GitHub Pages builds this site with Jekyll. Files and folders starting with _ or . are
+# never published. This also keeps the README off the website.
+exclude:
+  - README.md

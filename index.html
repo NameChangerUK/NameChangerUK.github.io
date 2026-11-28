@@ -1,1342 +1,465 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Change your name without the hassle." />
-    <meta name="author" content="Name Changer" />
-
-    <!-- Open Graph protocol -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name Changer | Change your name in the UK without the admin</title>
     <meta
-      prefix="og: http://ogp.me/ns#"
-      property="og:image"
-      itemprop="image"
-      content="https://namechanger.co.uk/images/meta-cover.png"
+      name="description"
+      content="Changing your name after marriage, divorce or by deed poll? Name Changer will sort the paperwork and update your details with banks, government departments and companies for you. Launching soon: register your interest."
     />
-    <meta prefix="og: http://ogp.me/ns#" property="og:title" content="Name Changer" />
-    <meta prefix="og: http://ogp.me/ns#" property="og:type" content="website" />
-    <meta prefix="og: http://ogp.me/ns#" property="og:url" content="https://namechanger.co.uk/" />
+    <link rel="canonical" href="https://namechanger.co.uk/" />
+    <meta name="theme-color" content="#5f4def" />
+
+    <!-- Link previews (WhatsApp, LinkedIn, X, Facebook, Slack etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://namechanger.co.uk/" />
+    <meta property="og:title" content="Name Changer: the easy way to change your name" />
     <meta
-      prefix="og: http://ogp.me/ns#"
       property="og:description"
-      content="Change your name without the hassle. We deal with the legal side and admin too. Whether you're changing by deed poll, marriage certificate or divorce decree we can help."
+      content="We'll sort the paperwork and update your details with banks, government departments and companies for you. Launching soon in the UK."
     />
+    <meta property="og:image" content="https://namechanger.co.uk/images/meta-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Name Changer logo" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Name Changer" />
-    <meta property="twitter:description" content="Change your name without the hassle." />
-    <meta property="twitter:image" content="https://namechanger.co.uk/images/meta-cover.png" />
+    <!-- Structured data, so search engines know who runs the site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Name Changer",
+        "url": "https://namechanger.co.uk/",
+        "logo": "https://namechanger.co.uk/images/name-changer-logo.png",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "STARTBOOK LTD",
+          "identifier": "12743199"
+        },
+        "email": "hello@namechanger.co.uk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "124 City Road",
+          "addressLocality": "London",
+          "postalCode": "EC1V 2NX",
+          "addressCountry": "GB"
+        },
+        "sameAs": [
+          "https://facebook.com/NameChangerUK",
+          "https://x.com/NameChangerUK",
+          "https://instagram.com/NameChangerUK",
+          "https://linkedin.com/company/NameChanger"
+        ]
+      }
+    </script>
 
-    <!-- Website Title -->
-    <title>Name Changer - The Best Way To Change Your Name</title>
-
-    <!-- Styles -->
     <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700&display=swap&subset=latin-ext"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/open-sans-400.woff2"
+      crossorigin
     />
-    <link href="css/bootstrap.css" rel="stylesheet" />
     <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/open-sans-700.woff2"
+      crossorigin
     />
-    <link href="css/swiper.css" rel="stylesheet" />
-    <link href="css/magnific-popup.css" rel="stylesheet" />
-    <link href="css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
 
-    <!-- Favicon  -->
-    <link rel="icon" href="images/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   </head>
-  <body data-spy="scroll" data-target=".fixed-top">
-    <!-- Preloader -->
-    <div class="spinner-wrapper">
-      <div class="spinner">
-        <div class="bounce1"></div>
-        <div class="bounce2"></div>
-        <div class="bounce3"></div>
-      </div>
-    </div>
-    <!-- end of preloader -->
+  <body>
+    <!-- Icons (Font Awesome Free 7.3.1, CC BY 4.0, https://fontawesome.com/license/free) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 448 512">
+        <path
+          d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"
+        />
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 320 512">
+        <path
+          d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"
+        />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 448 512">
+        <path
+          d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"
+        />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 448 512">
+        <path
+          d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+        />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 448 512">
+        <path
+          d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
+        />
+      </symbol>
+    </svg>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
-      <div class="container">
-        <!-- Text Logo - Use this if you don't have a graphic logo -->
-        <!-- <a class="navbar-brand logo-text page-scroll" href="index.html">Name Changer</a> -->
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <!-- Image Logo -->
-        <a class="navbar-brand logo-image" href="/"
-          ><img
-            src="images/name-changer-logo-white-rc.png"
-            alt="alternative"
-            style="height: 60px; width: 120px"
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/"
+          ><img src="images/logo-nav.png" alt="Name Changer" width="120" height="54"
         /></a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-light btn-small" href="#register">Register interest</a>
+      </div>
+    </header>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#navbarsExampleDefault"
-          aria-controls="navbarsExampleDefault"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-awesome fas fa-bars"></span>
-          <span class="navbar-toggler-awesome fas fa-times"></span>
-        </button>
-        <!-- end of mobile menu toggle button -->
+    <main id="main">
+      <!-- Hero, with the register-interest form -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Launching soon in the UK</p>
+            <h1>The easy way to change your name</h1>
+            <p class="lead">
+              Changing your name after marriage, divorce or by deed poll? Name Changer will sort the
+              paperwork and update your details with banks, government departments and companies
+              for you.
+            </p>
 
-        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#header"
-                >HOME <span class="sr-only">(current)</span></a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#why">WHY CHOOSE US?</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#how">HOW DOES IT WORK?</a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link page-scroll" href="#details">DETAILS</a>
-            </li> -->
-
-            <!-- Dropdown Menu -->
-            <!-- <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle page-scroll"
-                href="#video"
-                id="navbarDropdown"
-                role="button"
-                aria-haspopup="true"
-                aria-expanded="false"
-                >VIDEO</a
-              >
-              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <a class="dropdown-item" href="article-details.html"
-                  ><span class="item-text">ARTICLE DETAILS</span></a
-                >
-                <div class="dropdown-items-divide-hr"></div>
-                <a class="dropdown-item" href="terms-conditions.html"
-                  ><span class="item-text">TERMS CONDITIONS</span></a
-                >
-                <div class="dropdown-items-divide-hr"></div>
-                <a class="dropdown-item" href="privacy-policy.html"
-                  ><span class="item-text">PRIVACY POLICY</span></a
-                >
+            <form
+              id="register"
+              class="register-form"
+              action="mailto:hello@namechanger.co.uk"
+              method="post"
+              enctype="text/plain"
+              data-endpoint=""
+            >
+              <h2>Be first to know when we launch</h2>
+              <div class="field">
+                <label for="r-name">First name</label>
+                <input id="r-name" name="name" type="text" autocomplete="given-name" required />
               </div>
-            </li> -->
-            <!-- end of dropdown menu -->
+              <div class="field">
+                <label for="r-email">Email</label>
+                <input id="r-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="r-reason">Why are you changing your name? <span>(optional)</span></label>
+                <select id="r-reason" name="reason">
+                  <option value="">Choose one</option>
+                  <option>Getting married or entering a civil partnership</option>
+                  <option>Divorce or the end of a civil partnership</option>
+                  <option>Changing my name by deed poll</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <!-- Spam trap: hidden from people, bots fill it in -->
+              <div class="trap" aria-hidden="true">
+                <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <button class="btn btn-primary" type="submit">Register my interest</button>
+              <p class="small-print">
+                We'll only email you about Name Changer, including launch prices. Unsubscribe any
+                time. See our <a href="privacy-policy.html">privacy policy</a>.
+              </p>
+              <div id="register-status" class="register-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
 
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#pricing">HOW MUCH DOES IT COST?</a>
+          <!-- Illustration of the product idea: a change list -->
+          <figure class="changelist" aria-label="Example of a Name Changer change list">
+            <div class="cl-head">
+              <span>Your change list</span>
+              <span class="cl-count">3 of 7 updated</span>
+            </div>
+            <div class="cl-bar"><span></span></div>
+            <ul>
+              <li>HM Passport Office <span class="tag tag-done">Updated</span></li>
+              <li>DVLA <span class="tag tag-done">Updated</span></li>
+              <li>Bank <span class="tag tag-done">Updated</span></li>
+              <li>HMRC <span class="tag tag-progress">In progress</span></li>
+              <li>GP surgery <span class="tag tag-progress">In progress</span></li>
+              <li>Employer <span class="tag">To do</span></li>
+              <li>Electoral register <span class="tag">To do</span></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+      <svg class="wave wave-hero" viewBox="0 0 1920 79" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0,72.427C143,12.138,255.5,4.577,328.644,7.943c147.721,6.8,183.881,60.242,320.83,53.737,143-6.793,167.826-68.128,293-60.9,109.095,6.3,115.68,54.364,225.251,57.319,113.58,3.064,138.8-47.711,251.189-41.8,104.012,5.474,109.713,50.4,197.369,46.572,89.549-3.91,124.375-52.563,227.622-50.155A338.646,338.646,0,0,1,1920,23.467V79.75H0V72.427Z"
+        />
+      </svg>
+
+      <!-- Why -->
+      <section id="why" class="section">
+        <div class="container">
+          <h2 class="section-title">Changing your name shouldn't take months</h2>
+          <p class="section-intro">
+            Most people have dozens of organisations to tell. We'll take the admin off your hands.
+          </p>
+          <div class="cards-3">
+            <div class="feature">
+              <img src="images/why-1.webp" alt="" width="96" height="96" loading="lazy" />
+              <h3>Save time</h3>
+              <p>
+                Tell us once. We'll prepare the paperwork and contact each organisation for you,
+                instead of you filling in form after form.
+              </p>
+            </div>
+            <div class="feature">
+              <img src="images/why-2.webp" alt="" width="96" height="96" loading="lazy" />
+              <h3>Simple</h3>
+              <p>
+                Answer a few questions online, then see what's been updated and what's left at a
+                glance.
+              </p>
+            </div>
+            <div class="feature">
+              <img src="images/why-3.webp" alt="" width="96" height="96" loading="lazy" />
+              <h3>Done properly</h3>
+              <p>
+                We'll prepare your deed poll correctly and send each organisation the evidence it
+                asks for, so your changes go through.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it will work -->
+      <section id="how" class="section section-soft">
+        <div class="container">
+          <h2 class="section-title">How it will work</h2>
+          <p class="section-intro">Three steps, and we do the heavy lifting.</p>
+          <ol class="steps">
+            <li>
+              <h3>Tell us about your name change</h3>
+              <p>
+                Answer a few simple questions. If you need a deed poll, we'll prepare it for you to
+                sign. If you're married or divorced, your certificate is usually all you need.
+              </p>
+            </li>
+            <li>
+              <h3>Build your change list</h3>
+              <p>
+                Choose who needs to know: HM Passport Office, DVLA, HMRC, your bank, GP, employer,
+                utilities and more.
+              </p>
+            </li>
+            <li>
+              <h3>We update everyone</h3>
+              <p>
+                We send each organisation what it needs and keep track, so you can see what's done
+                and what's left.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="packages" class="section">
+        <div class="container">
+          <h2 class="section-title">Three ways to change your name</h2>
+          <p class="section-intro">
+            Launch prices go to everyone on the list first.
+            <a href="#register">Register your interest</a> to get them.
+          </p>
+          <div class="cards-3 packages">
+            <div class="package package-bronze">
+              <h3>Bronze</h3>
+              <ul class="ticks">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>Change your name online
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>Online access to all of
+                  your paperwork
+                </li>
+              </ul>
+            </div>
+            <div class="package package-silver">
+              <h3>Silver</h3>
+              <p class="includes">Everything in Bronze, plus:</p>
+              <ul class="ticks">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>Your paperwork filled in
+                  and posted to you
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>Prepaid envelopes to send
+                  it on
+                </li>
+              </ul>
+            </div>
+            <div class="package package-gold">
+              <h3>Gold</h3>
+              <p class="includes">Everything in Silver, plus:</p>
+              <ul class="ticks">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>A free printed passport
+                  photo
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>Name Change Concierge
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section section-soft">
+        <div class="container quotes">
+          <figure class="quote">
+            <img src="images/kat.webp" alt="" width="88" height="88" loading="lazy" />
+            <blockquote>
+              <p>
+                I got married last year and put off changing my name for months. I knew it was going to be such a hassle and a massive admin nightmare. I
+                was so excited when I came across Name Changer, it's made the whole process so much
+                easier!
+              </p>
+            </blockquote>
+            <figcaption>Kateryna, changed surname after marriage</figcaption>
+          </figure>
+          <figure class="quote">
+            <img src="images/maxx.webp" alt="" width="88" height="88" loading="lazy" />
+            <blockquote>
+              <p>
+                Name Changer made everything so much simpler. They helped me with the legal part and
+                also removed the admin burden for me. The online platform made it easy to keep
+                track of my name change process. Would highly recommend to others!
+              </p>
+            </blockquote>
+            <figcaption>
+              Maxx, changed first name by deed poll
+              <span>Founder of Name Changer</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section id="faq" class="section">
+        <div class="container narrow">
+          <h2 class="section-title">Questions</h2>
+          <details>
+            <summary>Do I need a solicitor to change my name?</summary>
+            <p>
+              No. In England and Wales you can change your name with an unenrolled deed poll, which
+              you can make yourself without a solicitor. You sign it in front of a witness.
+              Scotland has its own process.
+            </p>
+          </details>
+          <details>
+            <summary>I'm getting married. Do I need a deed poll?</summary>
+            <p>
+              Usually not. If you're taking your spouse's or civil partner's surname, most
+              organisations accept your marriage or civil partnership certificate. You may need a
+              deed poll for other changes, such as creating a new combined surname.
+            </p>
+          </details>
+          <details>
+            <summary>Who will I need to tell?</summary>
+            <p>
+              Usually HM Passport Office, DVLA, HMRC, your bank and other financial providers, your
+              GP, your employer, your council and the electoral register, and your utility
+              companies. Name Changer will help you build the list so nothing gets missed.
+            </p>
+          </details>
+          <details>
+            <summary>When does Name Changer launch?</summary>
+            <p>
+              We're getting ready now.
+              <a href="#register">Register your interest</a> and we'll email you as soon as we
+              open, along with launch prices.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Closing call to action -->
+      <section class="cta">
+        <div class="container">
+          <h2>Be first in line</h2>
+          <p>Register your interest and we'll let you know as soon as Name Changer opens.</p>
+          <a class="btn btn-primary" href="#register">Register my interest</a>
+        </div>
+      </section>
+    </main>
+
+    <svg class="wave wave-footer" viewBox="0 0 1920 79" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0,72.427C143,12.138,255.5,4.577,328.644,7.943c147.721,6.8,183.881,60.242,320.83,53.737,143-6.793,167.826-68.128,293-60.9,109.095,6.3,115.68,54.364,225.251,57.319,113.58,3.064,138.8-47.711,251.189-41.8,104.012,5.474,109.713,50.4,197.369,46.572,89.549-3.91,124.375-52.563,227.622-50.155A338.646,338.646,0,0,1,1920,23.467V79.75H0V72.427Z"
+        />
+      </svg>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="images/logo-nav.png" alt="Name Changer" width="120" height="54" loading="lazy" />
+          <p>
+            Name Changer helps you change your name and update every organisation that needs to
+            know.
+          </p>
+        </div>
+        <div>
+          <h2>Address</h2>
+          <p>Name Changer<br />124 City Road<br />London EC1V 2NX<br />United Kingdom</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p><a href="mailto:hello@namechanger.co.uk">hello@namechanger.co.uk</a></p>
+          <ul class="social">
+            <li>
+              <a href="https://facebook.com/NameChangerUK" target="_blank" rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-facebook" /></svg
+                ><span class="visually-hidden">Name Changer on Facebook</span></a
+              >
+            </li>
+            <li>
+              <a href="https://x.com/NameChangerUK" target="_blank" rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-x" /></svg
+                ><span class="visually-hidden">Name Changer on X</span></a
+              >
+            </li>
+            <li>
+              <a href="https://instagram.com/NameChangerUK" target="_blank" rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-instagram" /></svg
+                ><span class="visually-hidden">Name Changer on Instagram</span></a
+              >
+            </li>
+            <li>
+              <a href="https://linkedin.com/company/NameChanger" target="_blank" rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-linkedin" /></svg
+                ><span class="visually-hidden">Name Changer on LinkedIn</span></a
+              >
             </li>
           </ul>
-          <!-- <span class="nav-item">
-            <a class="btn-outline-sm" href="log-in.html">LOG IN</a>
-          </span> -->
         </div>
       </div>
-      <!-- end of container -->
-    </nav>
-    <!-- end of navbar -->
-    <!-- end of navigation -->
-
-    <!-- Header -->
-    <header id="header" class="header">
-      <div class="header-content">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-6 col-xl-5">
-              <div class="text-container">
-                <h1>The best way to change your name</h1>
-                <p class="p-large">
-                  Use Name Changer to legally change your name and automate updating your details
-                  with government departments, banks, institutions and companies
-                </p>
-                <!-- <a class="btn-solid-lg page-scroll" href="sign-up.html"
-                  >CHANGE MY NAME</a
-                > -->
-                <a
-                  class="btn-solid-lg page-scroll"
-                  href="https://namechanger.typeform.com/to/GBleJV"
-                  >CHANGE MY NAME</a
-                >
-              </div>
-              <!-- end of text-container -->
-            </div>
-            <!-- end of col -->
-            <div class="col-lg-6 col-xl-7">
-              <div class="image-container">
-                <div class="img-wrapper">
-                  <img class="img-fluid" src="images/header-software-app.png" alt="alternative" />
-                </div>
-                <!-- end of img-wrapper -->
-              </div>
-              <!-- end of image-container -->
-            </div>
-            <!-- end of col -->
-          </div>
-          <!-- end of row -->
-        </div>
-        <!-- end of container -->
-      </div>
-      <!-- end of header-content -->
-    </header>
-    <!-- end of header -->
-    <svg
-      class="header-frame"
-      data-name="Layer 1"
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="none"
-      viewBox="0 0 1920 310"
-    >
-      <defs>
-        <style>
-          .cls-1 {
-            fill: #5f4def;
-          }
-        </style>
-      </defs>
-      <title>header-frame</title>
-      <path
-        class="cls-1"
-        d="M0,283.054c22.75,12.98,53.1,15.2,70.635,14.808,92.115-2.077,238.3-79.9,354.895-79.938,59.97-.019,106.17,18.059,141.58,34,47.778,21.511,47.778,21.511,90,38.938,28.418,11.731,85.344,26.169,152.992,17.971,68.127-8.255,115.933-34.963,166.492-67.393,37.467-24.032,148.6-112.008,171.753-127.963,27.951-19.26,87.771-81.155,180.71-89.341,72.016-6.343,105.479,12.388,157.434,35.467,69.73,30.976,168.93,92.28,256.514,89.405,100.992-3.315,140.276-41.7,177-64.9V0.24H0V283.054Z"
-      />
-    </svg>
-    <!-- end of header -->
-
-    <!-- Customers -->
-    <div class="slider-1">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- Image Slider -->
-            <!-- <div class="slider-container">
-              <div class="swiper-container image-slider">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-1.png"
-                      alt="alternative"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-2.png"
-                      alt="alternative"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-3.png"
-                      alt="alternative"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-4.png"
-                      alt="alternative"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-5.png"
-                      alt="alternative"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      class="img-fluid"
-                      src="images/customer-logo-6.png"
-                      alt="alternative"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div> -->
-            <!-- end of slider-container -->
-            <!-- end of image slider -->
-          </div>
-          <!-- end of col -->
+        <div class="footer-bottom">
+          <a href="privacy-policy.html">Privacy policy</a>
+          <span>&copy; 2020&ndash;<span id="year">2026</span> Name Changer</span>
         </div>
-        <!-- end of row -->
+        <p class="legal">
+          Name Changer is a trading name of STARTBOOK LTD, registered in England and Wales,
+          company number 12743199. Registered office: 124 City Road, London EC1V 2NX.
+        </p>
       </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of slider-1 -->
-    <!-- end of customers -->
+    </footer>
 
-    <!-- Description -->
-    <div id="why" class="cards-1">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- <div class="above-heading">DESCRIPTION</div> -->
-            <br /><br /><br />
-            <h2 class="h2-heading">Keep your mind at ease during your name change process</h2>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- Card -->
-            <div class="card">
-              <div class="card-image">
-                <img class="img-fluid" src="images/1-colour.png" alt="alternative" />
-              </div>
-              <div class="card-body">
-                <h4 class="card-title">Save Time</h4>
-                <p>
-                  Save time doing all the admin work yourself. Just create your Name Changer
-                  account.
-                </p>
-              </div>
-            </div>
-            <!-- end of card -->
-
-            <!-- Card -->
-            <div class="card">
-              <div class="card-image">
-                <img class="img-fluid" src="images/2-colour.png" alt="alternative" />
-              </div>
-              <div class="card-body">
-                <h4 class="card-title">Easy Process</h4>
-                <p>
-                  We make everything simpler. Our modern technology ensures a good experience for
-                  you.
-                </p>
-              </div>
-            </div>
-            <!-- end of card -->
-
-            <!-- Card -->
-            <div class="card">
-              <div class="card-image">
-                <img class="img-fluid" src="images/3-colour.png" alt="alternative" />
-              </div>
-              <div class="card-body">
-                <h4 class="card-title">Fully Compliant</h4>
-                <p>
-                  Our processes comply with all legal regulations and legislation. You can trust us
-                  to process your name change professionally.
-                </p>
-              </div>
-            </div>
-            <!-- end of card -->
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of cards-1 -->
-    <!-- end of description -->
-
-    <!-- Features -->
-    <div id="how" class="tabs">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- <div class="above-heading">FEATURES</div> -->
-            <h2 class="h2-heading">How does it work?</h2>
-            <p class="p-heading">
-              It's as easy as 1, 2, 3! Name Changer does all the heavy-lifting for you.
-            </p>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- Tabs Links -->
-            <ul class="nav nav-tabs" id="argoTabs" role="tablist">
-              <li class="nav-item">
-                <a
-                  class="nav-link active"
-                  id="nav-tab-1"
-                  data-toggle="tab"
-                  href="#tab-1"
-                  role="tab"
-                  aria-controls="tab-1"
-                  aria-selected="true"
-                  ><i class="fas fa-list"></i>Build Change List</a
-                >
-              </li>
-              <li class="nav-item">
-                <a
-                  class="nav-link"
-                  id="nav-tab-2"
-                  data-toggle="tab"
-                  href="#tab-2"
-                  role="tab"
-                  aria-controls="tab-2"
-                  aria-selected="false"
-                  ><i class="fas fa-envelope-open-text"></i>Automate Requests</a
-                >
-              </li>
-              <li class="nav-item">
-                <a
-                  class="nav-link"
-                  id="nav-tab-3"
-                  data-toggle="tab"
-                  href="#tab-3"
-                  role="tab"
-                  aria-controls="tab-3"
-                  aria-selected="false"
-                  ><i class="fas fa-chart-bar"></i>Monitor Progress</a
-                >
-              </li>
-            </ul>
-            <!-- end of tabs links -->
-
-            <!-- Tabs Content -->
-            <div class="tab-content" id="argoTabsContent">
-              <!-- Tab -->
-              <div
-                class="tab-pane fade show active"
-                id="tab-1"
-                role="tabpanel"
-                aria-labelledby="tab-1"
-              >
-                <div class="row">
-                  <div class="col-lg-6">
-                    <div class="image-container">
-                      <img class="img-fluid" src="images/features-1.png" alt="alternative" />
-                    </div>
-                    <!-- end of image-container -->
-                  </div>
-                  <!-- end of col -->
-                  <div class="col-lg-6">
-                    <div class="text-container">
-                      <h3>Changing Your Name Is Easier Than Ever</h3>
-                      <p>
-                        It's very easy to start using Name Changer. You just need to fill out and
-                        submit the
-                        <!-- <a class="blue page-scroll" href="sign-up.html"
-                          >Sign Up Form</a
-                        > -->
-                        <a
-                          class="blue page-scroll"
-                          href="https://namechanger.typeform.com/to/GBleJV"
-                          >Sign Up Form</a
-                        >
-                        and you will receive access to the app and all of its features in no more
-                        than 24h.
-                      </p>
-                      <p>
-                        We help you build your change list to help effectively manage all of your
-                        details and updates.
-                      </p>
-                      <!-- <ul class="list-unstyled li-space-lg">
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Create and embed on websites newsletter sign up
-                            forms
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Manage forms and landing pages for your services
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Add and remove subscribers using the control panel
-                          </div>
-                        </li>
-                      </ul> -->
-                      <!-- <a
-                        class="btn-solid-reg popup-with-move-anim"
-                        href="#details-lightbox-1"
-                        >SHOW ME</a
-                      > -->
-                    </div>
-                    <!-- end of text-container -->
-                  </div>
-                  <!-- end of col -->
-                </div>
-                <!-- end of row -->
-              </div>
-              <!-- end of tab-pane -->
-              <!-- end of tab -->
-
-              <!-- Tab -->
-              <div class="tab-pane fade" id="tab-2" role="tabpanel" aria-labelledby="tab-2">
-                <div class="row">
-                  <div class="col-lg-6">
-                    <div class="image-container">
-                      <img class="img-fluid" src="images/features-2.png" alt="alternative" />
-                    </div>
-                    <!-- end of image-container -->
-                  </div>
-                  <!-- end of col -->
-                  <div class="col-lg-6">
-                    <div class="text-container">
-                      <h3>Sit back and watch the magic happen</h3>
-                      <p>Our technology automates your name update process.</p>
-                      <ul class="list-unstyled li-space-lg">
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Easily plan and schedule when your name change should take place
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Start changes and follow the progress on a dashboard
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Speed up the process with guided manual intervention
-                          </div>
-                        </li>
-                      </ul>
-                      <!-- <a
-                        class="btn-solid-reg popup-with-move-anim"
-                        href="#details-lightbox-2"
-                        >SHOW ME</a
-                      > -->
-                    </div>
-                    <!-- end of text-container -->
-                  </div>
-                  <!-- end of col -->
-                </div>
-                <!-- end of row -->
-              </div>
-              <!-- end of tab-pane -->
-              <!-- end of tab -->
-
-              <!-- Tab -->
-              <div class="tab-pane fade" id="tab-3" role="tabpanel" aria-labelledby="tab-3">
-                <div class="row">
-                  <div class="col-lg-6">
-                    <div class="image-container">
-                      <img class="img-fluid" src="images/features-3.png" alt="alternative" />
-                    </div>
-                    <!-- end of image-container -->
-                  </div>
-                  <!-- end of col -->
-                  <div class="col-lg-6">
-                    <div class="text-container">
-                      <h3>Name Changer Dashboard</h3>
-                      <p>See your progress as your names are updated.</p>
-                      <!-- <ul class="list-unstyled li-space-lg">
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            If you set it up correctly you will get acces to
-                            great intel
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            Easy to integrate in your websites and landing pages
-                          </div>
-                        </li>
-                        <li class="media">
-                          <i class="fas fa-square"></i>
-                          <div class="media-body">
-                            The generated reports are important for your
-                            strategy
-                          </div>
-                        </li>
-                      </ul>
-                      <a
-                        class="btn-solid-reg popup-with-move-anim"
-                        href="#details-lightbox-3"
-                        >SHOW ME</a
-                      > -->
-                    </div>
-                    <!-- end of text-container -->
-                  </div>
-                  <!-- end of col -->
-                </div>
-                <!-- end of row -->
-              </div>
-              <!-- end of tab-pane -->
-              <!-- end of tab -->
-            </div>
-            <!-- end of tab content -->
-            <!-- end of tabs content -->
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of tabs -->
-    <!-- end of features -->
-
-    <!-- Details Lightboxes -->
-    <!-- Details Lightbox 1 -->
-    <div id="details-lightbox-1" class="lightbox-basic zoom-anim-dialog mfp-hide">
-      <div class="container">
-        <div class="row">
-          <button title="Close (Esc)" type="button" class="mfp-close x-button">×</button>
-          <div class="col-lg-8">
-            <div class="image-container">
-              <img class="img-fluid" src="images/details-lightbox.png" alt="alternative" />
-            </div>
-            <!-- end of image-container -->
-          </div>
-          <!-- end of col -->
-          <div class="col-lg-4">
-            <h3>List Building</h3>
-            <hr />
-            <h5>Core service</h5>
-            <p>
-              It's very easy to start using Name Changer. You just need to fill out and submit the
-              Sign Up Form and you will receive access to the app.
-            </p>
-            <ul class="list-unstyled li-space-lg">
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">List building framework</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Easy database browsing</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">User administration</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Automate user signup</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Quick formatting tools</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Fast email checking</div>
-              </li>
-            </ul>
-            <a class="btn-solid-reg mfp-close" href="sign-up.html">SIGN UP</a>
-            <a class="btn-outline-reg mfp-close as-button" href="#screenshots">BACK</a>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of lightbox-basic -->
-    <!-- end of details lightbox 1 -->
-
-    <!-- Details Lightbox 2 -->
-    <div id="details-lightbox-2" class="lightbox-basic zoom-anim-dialog mfp-hide">
-      <div class="container">
-        <div class="row">
-          <button title="Close (Esc)" type="button" class="mfp-close x-button">×</button>
-          <div class="col-lg-8">
-            <div class="image-container">
-              <img class="img-fluid" src="images/details-lightbox.png" alt="alternative" />
-            </div>
-            <!-- end of image-container -->
-          </div>
-          <!-- end of col -->
-          <div class="col-lg-4">
-            <h3>Campaign Monitoring</h3>
-            <hr />
-            <h5>Core service</h5>
-            <p>
-              It's very easy to start using Name Changer. You just need to fill out and submit the
-              Sign Up Form and you will receive access to the app.
-            </p>
-            <ul class="list-unstyled li-space-lg">
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">List building framework</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Easy database browsing</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">User administration</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Automate user signup</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Quick formatting tools</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Fast email checking</div>
-              </li>
-            </ul>
-            <a class="btn-solid-reg mfp-close" href="sign-up.html">SIGN UP</a>
-            <a class="btn-outline-reg mfp-close as-button" href="#screenshots">BACK</a>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of lightbox-basic -->
-    <!-- end of details lightbox 2 -->
-
-    <!-- Details Lightbox 3 -->
-    <div id="details-lightbox-3" class="lightbox-basic zoom-anim-dialog mfp-hide">
-      <div class="container">
-        <div class="row">
-          <button title="Close (Esc)" type="button" class="mfp-close x-button">×</button>
-          <div class="col-lg-8">
-            <div class="image-container">
-              <img class="img-fluid" src="images/details-lightbox.png" alt="alternative" />
-            </div>
-            <!-- end of image-container -->
-          </div>
-          <!-- end of col -->
-          <div class="col-lg-4">
-            <h3>Analytics Tools</h3>
-            <hr />
-            <h5>Core service</h5>
-            <p>
-              It's very easy to start using Name Changer. You just need to fill out and submit the
-              Sign Up Form and you will receive access to the app.
-            </p>
-            <ul class="list-unstyled li-space-lg">
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">List building framework</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Easy database browsing</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">User administration</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Automate user signup</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Quick formatting tools</div>
-              </li>
-              <li class="media">
-                <i class="fas fa-square"></i>
-                <div class="media-body">Fast email checking</div>
-              </li>
-            </ul>
-            <a class="btn-solid-reg mfp-close" href="sign-up.html">SIGN UP</a>
-            <a class="btn-outline-reg mfp-close as-button" href="#screenshots">BACK</a>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of lightbox-basic -->
-    <!-- end of details lightbox 3 -->
-    <!-- end of details lightboxes -->
-
-    <!-- Details -->
-    <!-- <div id="details" class="basic-1">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-6">
-            <div class="text-container">
-              <h2>Now Is The Time To Upgrade Your Marketing Solution</h2>
-              <p>
-                Target the right customers for your business with the help of
-                Name Changer's patented segmentation technology and deploy
-                efficient marketing campaigns. Keep your customers happy and
-                loyal.
-              </p>
-              <ul class="list-unstyled li-space-lg">
-                <li class="media">
-                  <i class="fas fa-square"></i>
-                  <div class="media-body">
-                    Understand customers and meet their requirements
-                  </div>
-                </li>
-                <li class="media">
-                  <i class="fas fa-square"></i>
-                  <div class="media-body">
-                    Targeted client base with Name Changer's efficient
-                    technology
-                  </div>
-                </li>
-              </ul>
-              <a class="btn-solid-reg page-scroll" href="sign-up.html"
-                >SIGN UP</a
-              >
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="image-container">
-              <img
-                class="img-fluid"
-                src="images/details.png"
-                alt="alternative"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-    <!-- Video -->
-    <!-- <div id="video" class="basic-2">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="image-container">
-              <div class="video-wrapper">
-                <a
-                  class="popup-youtube"
-                  href="https://www.youtube.com/watch?v=fLCjQJCekTs"
-                  data-effect="fadeIn"
-                >
-                  <img
-                    class="img-fluid"
-                    src="images/video-image.png"
-                    alt="alternative"
-                  />
-                  <span class="video-play-button">
-                    <span></span>
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div class="p-heading">
-              What better way to show off Name Changer marketing automation saas
-              app than presenting you some great situations of each module and
-              tool available to users in a video
-            </div>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-    <!-- Pricing -->
-    <div id="pricing" class="cards-2">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- <div class="above-heading">HOW MUCH DOES IT COST?</div> -->
-            <h2 class="h2-heading">How much does it cost?</h2>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- Card-->
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title" style="color: #a77044">BRONZE</div>
-                <div class="price">
-                  <span class="currency">£</span><span class="value">24.99</span>
-                </div>
-                <!-- <div class="frequency">14 days trial</div> -->
-                <div class="divider"></div>
-                <ul class="list-unstyled li-space-lg">
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Change your name in minutes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Online access to all of your paperwork</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Receive your auto-filled paperwork in the mail</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Pre-paid mailing envelopes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Free printed passport photo</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Name Change Concierge</div>
-                  </li>
-                </ul>
-                <div class="button-wrapper">
-                  <a class="btn-solid-reg page-scroll bronze" href="sign-up.html">START</a>
-                </div>
-              </div>
-            </div>
-            <!-- end of card -->
-            <!-- end of card -->
-
-            <!-- Card-->
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title" style="color: #a7a7ad">SILVER</div>
-                <div class="price">
-                  <span class="currency">£</span><span class="value">49.99</span>
-                </div>
-                <!-- <div class="frequency">monthly</div> -->
-                <div class="divider"></div>
-                <ul class="list-unstyled li-space-lg">
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Change your name in minutes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Online access to all of your paperwork</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Receive your auto-filled paperwork in the mail</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Pre-paid mailing envelopes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Free printed passport photo</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-times"></i>
-                    <div class="media-body">Name Change Concierge</div>
-                  </li>
-                </ul>
-                <div class="button-wrapper">
-                  <a class="btn-solid-reg page-scroll silver" href="sign-up.html">START</a>
-                </div>
-              </div>
-            </div>
-            <!-- end of card -->
-            <!-- end of card -->
-
-            <!-- Card-->
-            <div class="card">
-              <!--<div class="label">
-                            <p class="best-value">Best Value</p>
-                        </div> -->
-              <div class="card-body">
-                <div class="card-title" style="color: #d6af36">GOLD</div>
-                <div class="price">
-                  <span class="currency">£</span><span class="value">99.99</span>
-                </div>
-                <!-- <div class="frequency">monthly</div> -->
-                <div class="divider"></div>
-                <ul class="list-unstyled li-space-lg">
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Change your name in minutes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Online access to all of your paperwork</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Receive your auto-filled paperwork in the mail</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Pre-paid mailing envelopes</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Free printed passport photo</div>
-                  </li>
-                  <li class="media">
-                    <i class="fas fa-check"></i>
-                    <div class="media-body">Name Change Concierge</div>
-                  </li>
-                </ul>
-                <div class="button-wrapper">
-                  <a class="btn-solid-reg page-scroll gold" href="sign-up.html">START</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- end of card -->
-            <!-- end of card -->
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of cards-2 -->
-    <!-- end of pricing -->
-
-    <!-- Testimonials -->
-    <div class="slider-2">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- Text Slider -->
-            <div class="slider-container">
-              <div class="swiper-container text-slider">
-                <div class="swiper-wrapper">
-                  <!-- Slide -->
-                  <div class="swiper-slide">
-                    <div class="image-wrapper">
-                      <img class="img-fluid" src="images/kat.jpg" alt="alternative" />
-                    </div>
-                    <!-- end of image-wrapper -->
-                    <div class="text-wrapper">
-                      <div class="testimonial-text">
-                        Well worth the money! I got married last year and put off changing my name
-                        for months. I knew it was going to be such a hassle and a massive admin
-                        nightmare. I was so excited when I came across Name Changer, it's made the
-                        whole process so much easier!
-                      </div>
-                      <div class="testimonial-author">
-                        Kateryna - used Name Changer to change surname after marriage
-                      </div>
-                    </div>
-                    <!-- end of text-wrapper -->
-                  </div>
-                  <!-- end of swiper-slide -->
-                  <!-- end of slide -->
-
-                  <!-- Slide -->
-                  <div class="swiper-slide">
-                    <div class="image-wrapper">
-                      <img class="img-fluid" src="images/maxx.png" alt="alternative" />
-                    </div>
-                    <div class="text-wrapper">
-                      <div class="testimonial-text">
-                        Name Changer made everything so much simpler. They helped me with the legal
-                        part and also removed the admin burden for me. The online platform made it
-                        easy to keep track of my name change process. Would highly recommend to
-                        others!
-                      </div>
-                      <div class="testimonial-author">
-                        Maxx - used Name Changer to change first name via deed poll
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Slide -->
-                  <!-- <div class="swiper-slide">
-                    <div class="image-wrapper">
-                      <img
-                        class="img-fluid"
-                        src="images/testimonial-3.jpg"
-                        alt="alternative"
-                      />
-                    </div>
-                    <div class="text-wrapper">
-                      <div class="testimonial-text">
-                        Name Changer is the best marketing automation app for
-                        small and medium sized business. It understands the
-                        mindset of young entrepreneurs and provides the
-                        necessary data for wise marketing decisions. Just give
-                        it a try and you will definitely not regret spending
-                        your time.
-                      </div>
-                      <div class="testimonial-author">
-                        Marsha Singer - Online Marketer
-                      </div>
-                    </div>
-                  </div> -->
-
-                  <!-- Slide -->
-                  <!-- <div class="swiper-slide">
-                    <div class="image-wrapper">
-                      <img
-                        class="img-fluid"
-                        src="images/testimonial-4.jpg"
-                        alt="alternative"
-                      />
-                    </div>
-                    <div class="text-wrapper">
-                      <div class="testimonial-text">
-                        Name Changer is one of the greatest marketing automation
-                        apps out there. I especially love the Reporting Tools
-                        module because it gives me such a great amount of
-                        information based on little amounts of input gathered in
-                        just few weeks of light weight usage. Recommended!
-                      </div>
-                      <div class="testimonial-author">
-                        Ronda Louis - Online Marketer
-                      </div>
-                    </div>
-                  </div> -->
-                </div>
-
-                <!-- Add Arrows -->
-                <!-- <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div> -->
-                <!-- end of add arrows -->
-              </div>
-              <!-- end of swiper-container -->
-            </div>
-            <!-- end of slider-container -->
-            <!-- end of text slider -->
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of slider-2 -->
-    <!-- end of testimonials -->
-
-    <!-- Newsletter -->
-    <div class="form">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <!-- <div class="text-container">
-              <div class="above-heading">NEWSLETTER</div>
-              <h2>
-                Join our newsletter and get 10% off any package!
-              </h2>              <form
-                id="newsletterForm"
-                data-toggle="validator"
-                data-focus="false"
-              >
-                <div class="form-group">
-                  <input
-                    type="email"
-                    class="form-control-input"
-                    id="nemail"
-                    required
-                  />
-                  <label class="label-control" for="nemail">Email</label>
-                  <div class="help-block with-errors"></div>
-                </div>
-                <div class="form-group checkbox">
-                  <input
-                    type="checkbox"
-                    id="nterms"
-                    value="Agreed-to-Terms"
-                    required
-                  />I've read and agree to Name Changer's written
-                  <a href="privacy-policy.html">Privacy Policy</a> and
-                  <a href="terms-conditions.html">Terms Conditions</a>
-                  <div class="help-block with-errors"></div>
-                </div>
-                <div class="form-group">
-                  <button type="submit" class="form-control-submit-button">
-                    JOIN
-                  </button>
-                </div>
-                <div class="form-message">
-                  <div id="nmsgSubmit" class="h3 text-center hidden"></div>
-                </div>
-              </form>
-            </div> -->
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="icon-container">
-              <span class="fa-stack">
-                <a target="_blank" href="https://facebook.com/NameChangerUK">
-                  <i class="fas fa-circle fa-stack-2x"></i>
-                  <i class="fab fa-facebook-f fa-stack-1x"></i>
-                </a>
-              </span>
-              <span class="fa-stack">
-                <a target="_blank" href="https://x.com/NameChangerUK">
-                  <i class="fas fa-circle fa-stack-2x"></i>
-                  <i class="fab fa-x-twitter fa-stack-1x"></i>
-                </a>
-              </span>
-              <!-- <span class="fa-stack">
-                <a target="_blank" href="https://pinterest.com/NameChangerUK">
-                  <i class="fas fa-circle fa-stack-2x"></i>
-                  <i class="fab fa-pinterest-p fa-stack-1x"></i>
-                </a>
-              </span> -->
-              <span class="fa-stack">
-                <a target="_blank" href="https://instagram.com/NameChangerUK">
-                  <i class="fas fa-circle fa-stack-2x"></i>
-                  <i class="fab fa-instagram fa-stack-1x"></i>
-                </a>
-              </span>
-              <span class="fa-stack">
-                <a target="_blank" href="https://linkedin.com/company/NameChanger">
-                  <i class="fas fa-circle fa-stack-2x"></i>
-                  <i class="fab fa-linkedin-in fa-stack-1x"></i>
-                </a>
-              </span>
-            </div>
-            <!-- end of col -->
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of form -->
-    <!-- end of newsletter -->
-
-    <!-- Footer -->
-    <svg
-      class="footer-frame"
-      data-name="Layer 2"
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="none"
-      viewBox="0 0 1920 79"
-    >
-      <defs>
-        <style>
-          .cls-2 {
-            fill: #5f4def;
-          }
-        </style>
-      </defs>
-      <title>footer-frame</title>
-      <path
-        class="cls-2"
-        d="M0,72.427C143,12.138,255.5,4.577,328.644,7.943c147.721,6.8,183.881,60.242,320.83,53.737,143-6.793,167.826-68.128,293-60.9,109.095,6.3,115.68,54.364,225.251,57.319,113.58,3.064,138.8-47.711,251.189-41.8,104.012,5.474,109.713,50.4,197.369,46.572,89.549-3.91,124.375-52.563,227.622-50.155A338.646,338.646,0,0,1,1920,23.467V79.75H0V72.427Z"
-        transform="translate(0 -0.188)"
-      />
-    </svg>
-    <div class="footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4">
-            <div class="footer-col first">
-              <h4>About Name Changer</h4>
-              <p class="p-small">
-                We're the UK's No 1. name changing service. We help you easily and legally change
-                your name and update all relevant organisations at an affordable price.
-              </p>
-            </div>
-          </div>
-          <!-- end of col -->
-          <!-- <div class="col-md-4">
-            <div class="footer-col middle">
-              <h4>Important Links</h4>
-              <ul class="list-unstyled li-space-lg p-small">
-                <li class="media">
-                  <i class="fas fa-square"></i>
-                  <div class="media-body">
-                    Our business partners
-                    <a class="white" href="#your-link">Link</a>
-                  </div>
-                </li>
-                <li class="media">
-                  <i class="fas fa-square"></i>
-                  <div class="media-body">
-                    Read our
-                    <a class="white" href="terms-conditions.html"
-                      >Terms & Conditions</a
-                    >,
-                    <a class="white" href="privacy-policy.html"
-                      >Privacy Policy</a
-                    >
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div> -->
-          <!-- end of col -->
-          <div class="col-md-4" style="text-align: center">
-            <div class="footer-col last">
-              <h4>Address</h4>
-              <ul class="list-unstyled li-space-lg p-small">
-                <!-- <li><i class="fas fa-map-marker-alt"></i></li> -->
-                <li class="media">
-                  <div class="media-body">
-                    Name Changer<br />124 City Road<br />London, EC1V 2NX<br />United Kingdom
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-md-4" style="text-align: right">
-            <div class="footer-col last">
-              <h4>Contact</h4>
-              <ul class="list-unstyled li-space-lg p-small">
-                <!-- <li><i class="fas fa-envelope"></i></li> -->
-                <li class="media">
-                  <div class="media-body">
-                    <a class="white" href="mailto:hello@namechanger.co.uk"
-                      >hello@namechanger.co.uk</a
-                    >
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- end of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of footer -->
-    <!-- end of footer -->
-
-    <!-- Copyright -->
-    <div class="copyright">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <p class="p-small">© 2020–2025 Name Changer. All rights reserved.</p>
-          </div>
-          <!-- end of col -->
-        </div>
-        <!-- enf of row -->
-      </div>
-      <!-- end of container -->
-    </div>
-    <!-- end of copyright -->
-    <!-- end of copyright -->
-
-    <!-- Scripts -->
-    <script src="js/jquery.min.js"></script>
-    <!-- jQuery for Bootstrap's JavaScript plugins -->
-    <script src="js/popper.min.js"></script>
-    <!-- Popper tooltip library for Bootstrap -->
-    <script src="js/bootstrap.min.js"></script>
-    <!-- Bootstrap framework -->
-    <script src="js/jquery.easing.min.js"></script>
-    <!-- jQuery Easing for smooth scrolling between anchors -->
-    <script src="js/swiper.min.js"></script>
-    <!-- Swiper for image and text sliders -->
-    <script src="js/jquery.magnific-popup.js"></script>
-    <!-- Magnific Popup for lightboxes -->
-    <script src="js/validator.min.js"></script>
-    <!-- Validator.js - Bootstrap plugin that validates forms -->
-    <script src="js/scripts.js"></script>
-    <!-- Custom scripts -->
+    <script src="assets/site.js"></script>
   </body>
 </html>
