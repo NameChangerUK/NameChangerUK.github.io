@@ -29,9 +29,13 @@ To add a guide, copy one of the files in `_guides/`, add its name to `ORDER` in 
 
 ## The register-interest form
 
-Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to hello@namechanger.co.uk (log in there with that address to see or change the form). The form's access key is the hidden `access_key` field in `index.html`. It's meant to be public, as it only lets people send to that inbox.
+Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to hello@namechanger.co.uk, the address the Web3Forms account uses (log in there with it to see or change the form). That mail arrives in the support@ inbox through the catch-all (see Email below). The form's access key is the hidden `access_key` field in `index.html`. It's meant to be public, as it only lets people send to that inbox.
 
-`assets/site.js` sends the form in the background and shows a thank-you message. If Web3Forms can't be reached, it asks the visitor to email hello@namechanger.co.uk instead. Two hidden fields catch spam bots. If you switch to another form service, change `action` and `data-endpoint` on the form and update the privacy policy, which names Web3Forms.
+`assets/site.js` sends the form in the background and shows a thank-you message. If Web3Forms can't be reached, it asks the visitor to email support@namechanger.co.uk instead. Two hidden fields catch spam bots. If you switch to another form service, change `action` and `data-endpoint` on the form and update the privacy policy, which names Web3Forms.
+
+## Email
+
+Email for namechanger.co.uk runs on STARTBOOK LTD's Google Workspace. support@namechanger.co.uk (the address the site shows) and maxxwell@namechanger.co.uk are aliases on the Startbook admin account, and a Gmail routing rule sends every other address at the domain, including hello@, to support@. The DNS (MX, SPF, DKIM, DMARC) is in Squarespace.
 
 ## Changing a photo
 

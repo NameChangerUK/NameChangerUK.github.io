@@ -5,10 +5,11 @@ const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 // Register-interest form.
-// The form's data-endpoint is Web3Forms, which emails each sign-up to hello@namechanger.co.uk.
+// The form's data-endpoint is Web3Forms, which emails each sign-up to hello@namechanger.co.uk (the
+// address its account uses); the Google Workspace catch-all delivers that to support@.
 // Without an endpoint, it would open the visitor's email app with a pre-filled message instead.
 const form = document.getElementById("register");
-const CONTACT_EMAIL = "hello@namechanger.co.uk";
+const CONTACT_EMAIL = "support@namechanger.co.uk";
 
 if (form) {
   const status = document.getElementById("register-status");
