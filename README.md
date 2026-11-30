@@ -35,7 +35,7 @@ Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to
 
 ## Email
 
-Email for namechanger.co.uk runs on STARTBOOK LTD's Google Workspace. support@namechanger.co.uk (the address the site shows) and maxxwell@namechanger.co.uk are aliases on the Startbook admin account, and a Gmail routing rule sends every other address at the domain, including hello@, to support@. The DNS (MX, SPF, DKIM, DMARC) is in Squarespace.
+Email for namechanger.co.uk runs on STARTBOOK LTD's Google Workspace. support@namechanger.co.uk (the address the site shows) and maxxwell@namechanger.co.uk are aliases on the Startbook admin account, and a Gmail default routing rule (`.+@namechanger.co.uk`, unrecognised addresses only) sends every other address at the domain, including hello@, to maxx@startbook.co.uk, the same inbox. The DNS (MX, SPF, DKIM, DMARC) is in Squarespace.
 
 ## Changing a photo
 
