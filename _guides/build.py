@@ -59,7 +59,7 @@ def header():
         <nav aria-label="Main">
           <ul class="nav-links">
             <li><a href="/#how">How it works</a></li>
-            <li><a href="/#packages">Packages</a></li>
+            <li><a href="/#packages">Price</a></li>
             <li><a href="/guides/">Guides</a></li>
             <li><a href="/#faq">FAQs</a></li>
           </ul>
@@ -119,7 +119,7 @@ CTA = """<aside class="cta-box">
   <h2>Let us do the admin</h2>
   <p>
     Name Changer will prepare your paperwork and update your name with everyone who needs to know.
-    We're launching soon: register your interest to be first in line and get launch prices.
+    We're launching soon: register your interest to be first in line.
   </p>
   <a class="btn btn-primary" href="/#register">Register my interest</a>
 </aside>
