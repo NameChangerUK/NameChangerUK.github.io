@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name Changer email signature</title>
+<!--
+  The Name Changer email signature, for support@namechanger.co.uk.
+  To use it: open this file in Chrome, click "Copy signature", then in Gmail go to
+  Settings > See all settings > General > Signature > Create new, and paste.
+  The logo is images/email-signature-logo.png on the live site (240x120, shown at 120x60),
+  so it only appears once that file is published.
+  _originals/ is never published (see _config.yml).
+-->
+<style>
+  body { margin: 0; padding: 32px 16px; background: #f4f3fe; color: #23213a;
+         font: 15px/1.5 "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #e3e1f3; border-radius: 14px; padding: 28px 24px; }
+  button { margin-top: 16px; font: inherit; font-weight: 700; color: #fff; background: #5f4def;
+           border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+  button:hover { background: #4b39d9; }
+  #done { margin-left: 10px; color: #5d5b72; }
+  ol { padding-left: 20px; }
+  pre { background: #fff; border: 1px solid #e3e1f3; border-radius: 10px; padding: 14px 16px;
+        white-space: pre-wrap; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Name Changer email signature</h1>
+
+<div class="card">
+<!-- SIGNATURE START: everything inside #signature is what gets copied -->
+<div id="signature">
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:'Open Sans',Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:0 16px 0 0;vertical-align:middle;">
+      <a href="https://namechanger.co.uk/" style="text-decoration:none;"><img src="https://namechanger.co.uk/images/email-signature-logo.png" width="120" height="60" alt="Name Changer" style="display:block;width:120px;height:60px;border:0;"></a>
+    </td>
+    <td style="padding:0 0 0 16px;border-left:2px solid #e3e1f3;vertical-align:middle;">
+      <div style="font-size:15px;line-height:21px;font-weight:700;color:#23213a;">Maxx</div>
+      <div style="font-size:13px;line-height:19px;color:#5d5b72;">Founder, Name Changer</div>
+      <div style="font-size:13px;line-height:19px;padding-top:4px;"><a href="mailto:support@namechanger.co.uk" style="color:#5f4def;text-decoration:none;">support@namechanger.co.uk</a></div>
+      <div style="font-size:13px;line-height:19px;"><a href="https://namechanger.co.uk/" style="color:#5f4def;text-decoration:none;">namechanger.co.uk</a></div>
+    </td>
+  </tr>
+</table>
+<div style="max-width:480px;margin-top:14px;font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;color:#8a889c;">Name Changer is a trading name of STARTBOOK LTD, registered in England and Wales, company number 12743199. Registered office: 124 City Road, London EC1V 2NX.</div>
+</div>
+<!-- SIGNATURE END -->
+</div>
+
+<button type="button" id="copy">Copy signature</button><span id="done" role="status"></span>
+
+<h2 style="font-size:16px;margin:28px 0 8px;">Add it to Gmail</h2>
+<ol>
+  <li>In Gmail, open <b>Settings</b> (the cog) &gt; <b>See all settings</b> &gt; <b>General</b>.</li>
+  <li>Under <b>Signature</b>, click <b>Create new</b>, call it "Name Changer", and paste into the box.</li>
+  <li>Under <b>Signature defaults</b>, pick <b>support@namechanger.co.uk</b> in the drop-down, then choose "Name Changer" for new emails and for replies.</li>
+  <li>Click <b>Save Changes</b> at the bottom of the page.</li>
+</ol>
+
+<h2 style="font-size:16px;margin:28px 0 8px;">Plain-text version</h2>
+<p style="margin:0 0 8px;">For the Gmail phone app (Settings &gt; your account &gt; Mobile signature) or anywhere that doesn't take formatting:</p>
+<pre>Maxx
+Founder, Name Changer
+support@namechanger.co.uk
+namechanger.co.uk
+
+Name Changer is a trading name of STARTBOOK LTD, registered in England and Wales, company number 12743199. Registered office: 124 City Road, London EC1V 2NX.</pre>
+</main>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var range = document.createRange();
+    range.selectNodeContents(document.getElementById('signature'));
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges();
+    document.getElementById('done').textContent = ok
+      ? 'Copied. Now paste it into Gmail.'
+      : 'Couldn’t copy automatically: select the signature above and press ⌘C.';
+  });
+</script>
+</body>
+</html>

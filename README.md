@@ -37,6 +37,8 @@ Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to
 
 Email for namechanger.co.uk runs on STARTBOOK LTD's Google Workspace. support@namechanger.co.uk (the address the site shows) and maxxwell@namechanger.co.uk are aliases on the Startbook admin account, and a Gmail default routing rule (`.+@namechanger.co.uk`, unrecognised addresses only) sends every other address at the domain, including hello@, to maxx@startbook.co.uk, the same inbox. The DNS (MX, SPF, DKIM, DMARC) is in Squarespace.
 
+The email signature for support@ is in `_originals/email-signature.html`: open it in Chrome, click "Copy signature" and paste it into Gmail's signature settings (the steps are on the page). Its logo is `images/email-signature-logo.png` on the live site, so don't delete or rename that file.
+
 ## Changing a photo
 
 Keep the original in `_originals/` and publish a small version (needs `cwebp`, `brew install webp`):
