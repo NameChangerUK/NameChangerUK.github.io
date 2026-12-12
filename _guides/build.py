@@ -118,7 +118,8 @@ ORG = {"@type": "Organization", "name": "Name Changer", "url": BASE + "/"}
 CTA = """<aside class="cta-box">
   <h2>Let us do the admin</h2>
   <p>
-    Name Changer will prepare your paperwork and update your name with everyone who needs to know.
+    Name Changer will prepare the paperwork for everyone who needs to know your new name, and can
+    send most of it for you.
     We're launching soon: register your interest to be first in line.
   </p>
   <a class="btn btn-primary" href="/#register">Register my interest</a>
