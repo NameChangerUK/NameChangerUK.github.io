@@ -1,0 +1,274 @@
+/* Name Changer: the free deed poll maker at /deed-poll/ (on top of site.css) */
+
+.tool-intro,
+.tool-after {
+  max-width: 780px;
+}
+.tool-who {
+  margin: 28px 0 40px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--purple-soft);
+  font-size: 0.9375rem;
+}
+.tool-who p {
+  margin: 0 0 8px;
+}
+.tool-who ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.tool-who li {
+  margin-bottom: 6px;
+}
+.tool-noscript {
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #fff4e5;
+}
+
+/* Form beside the preview */
+.dp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+}
+.dp-form {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.page .dp-form h2,
+.page .dp-preview h2 {
+  margin-top: 0;
+}
+.hint {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #cfcce6;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.field textarea:focus {
+  border-color: var(--purple);
+  outline: 3px solid rgba(95, 77, 239, 0.25);
+  outline-offset: 0;
+}
+.field [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.field .error {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #b3261e;
+}
+.dp-witnesses {
+  margin-bottom: 20px;
+}
+.dp-witnesses summary {
+  padding: 14px 0;
+  font-size: 0.9375rem;
+}
+.dp-witnesses summary span {
+  margin-right: auto;
+  font-weight: 400;
+  color: var(--muted);
+}
+.dp-form .btn,
+.dp-print-again {
+  width: 100%;
+}
+.dp-print-again {
+  margin-top: 24px;
+}
+.dp-status:not(:empty) {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--purple-soft);
+  font-size: 0.875rem;
+}
+
+/* The deed poll itself, drawn as a sheet of A4 */
+.deed {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 210 / 297;
+  padding: 56px 52px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: #111;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.deed p {
+  margin: 0 0 1em;
+}
+.deed-kicker {
+  margin: 0 !important;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8125em;
+}
+.page .deed-title {
+  margin: 0 0 1.4em;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.75em;
+  font-weight: 400;
+}
+.deed .filled[data-kind="name"] {
+  font-weight: 700;
+}
+.deed .placeholder {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+}
+.deed .blank {
+  display: inline-block;
+  height: 1.2em;
+  border-bottom: 1px solid currentColor;
+  vertical-align: baseline;
+}
+.deed [data-kind="date"].blank {
+  width: 9em;
+}
+.deed [data-kind="name"].blank {
+  width: 13em;
+}
+.deed [data-kind="address"].blank {
+  width: calc(100% - 3em);
+}
+.deed-sigs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  margin-top: 2.5em;
+}
+.deed-sig-line {
+  height: 3em;
+  border-bottom: 1px solid #111;
+}
+.deed-sig p {
+  margin: 6px 0 0;
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+/* Name Changer's logo, at the foot of the sheet */
+.deed-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 2.5em;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.75em;
+  color: #555;
+}
+.deed-brand img {
+  flex-shrink: 0;
+}
+
+/* After the tool */
+.tool-after {
+  margin-top: 64px;
+}
+.dp-steps {
+  padding-left: 1.25em;
+}
+.dp-steps li {
+  margin-bottom: 0.6em;
+}
+.sources {
+  margin-top: 40px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .dp-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+}
+@media (max-width: 640px) {
+  .dp-form {
+    padding: 22px 18px;
+  }
+  .deed {
+    aspect-ratio: auto;
+    padding: 28px 20px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Printing: only the deed poll, on one sheet of A4 */
+@page {
+  size: A4;
+  margin: 20mm;
+}
+@media print {
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .wave,
+  .no-print,
+  .tool-noscript {
+    display: none !important;
+  }
+  .page {
+    padding: 0;
+  }
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+  .dp-layout {
+    display: block;
+  }
+  .deed {
+    aspect-ratio: auto;
+    min-height: 250mm; /* fills the page, so the logo sits at the foot */
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 12pt;
+    line-height: 1.75;
+  }
+  /* Anything still to fill in prints as a line to write on */
+  .deed .placeholder {
+    display: inline-block;
+    min-width: 13em;
+    height: 1.2em;
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #111;
+    background: none;
+    color: transparent;
+    vertical-align: baseline;
+    overflow: hidden;
+  }
+  .deed [data-kind="address"].placeholder {
+    width: calc(100% - 3em);
+  }
+  .deed-sigs {
+    break-inside: avoid;
+  }
+}

@@ -1,4 +1,5 @@
-"""Builds the Name Changer guide pages from the content fragments in this folder.
+"""Builds the Name Changer guide pages from the content fragments in this folder, and the tool
+pages (such as the free deed poll maker) from the fragments in _pages/.
 
 Usage, from the repo folder: python3 _guides/build.py .
 """
@@ -70,7 +71,7 @@ def header():
 """
 
 
-def head(title, description, url, og_type, jsonld):
+def head(title, description, url, og_type, jsonld, extra=""):
     return f"""<!doctype html>
 <html lang="en-GB">
   <head>
@@ -98,17 +99,17 @@ def head(title, description, url, og_type, jsonld):
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/open-sans-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/open-sans-700.woff2" crossorigin />
     <link rel="stylesheet" href="/assets/site.css" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+{extra}    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
   </head>
   <body>
 """
 
 
-def tail():
-    return footer + """
+def tail(extra=""):
+    return footer + f"""
     <script src="/assets/site.js"></script>
-  </body>
+{extra}  </body>
 </html>
 """
 
@@ -252,3 +253,63 @@ page = (
 )
 (SITE / "guides" / "index.html").write_text(page)
 print("wrote guides/index.html")
+
+# Tool pages. Each lives in _pages/<slug>.html, with its title and description at the top and the
+# page itself below, and is published at /<slug>/ with its own /assets/<slug>.css and .js.
+PAGES = ["deed-poll"]
+
+for slug in PAGES:
+    text = (SITE / "_pages" / f"{slug}.html").read_text()
+    _, front, body = text.split("---\n", 2)
+    meta = dict(line.split(": ", 1) for line in front.strip().splitlines())
+    url = f"{BASE}/{slug}/"
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": meta["h1"],
+            "description": meta["description"],
+            "url": url,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+            "publisher": ORG,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": meta["h1"], "item": url},
+            ],
+        },
+    ]
+    page = (
+        head(
+            meta["title"],
+            meta["description"],
+            url,
+            "website",
+            jsonld,
+            extra=f'    <link rel="stylesheet" href="/assets/{slug}.css" />\n',
+        )
+        + sprite
+        + "\n"
+        + header()
+        + """
+    <main id="main" class="page tool">
+      <div class="container">
+"""
+        + indent(body.strip(), 8)
+        + """
+      </div>
+    </main>
+
+"""
+        + tail(extra=f'    <script src="/assets/{slug}.js"></script>\n')
+    )
+    out = SITE / slug / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page)
+    print("wrote", out.relative_to(SITE))

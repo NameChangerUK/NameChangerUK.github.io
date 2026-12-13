@@ -13,6 +13,7 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 - `_originals/`: full-size testimonial photos (`kat.jpg`, `maxx.jpg`). Folders starting with `_` aren't published.
 - `sign-up.html`, `log-in.html`, `terms-conditions.html`: old addresses that now redirect to the home page, so old links still work.
 - `guides/`: the name change guides, built from `_guides/` (see below).
+- `deed-poll/`: the free deed poll maker, built from `_pages/deed-poll.html` with its own `assets/deed-poll.css` and `assets/deed-poll.js` (see below).
 - `404.html`, `robots.txt`, `sitemap.xml`: the not-found page and files for search engines.
 
 ## Guides
@@ -26,6 +27,18 @@ python3 _guides/build.py .
 ```
 
 To add a guide, copy one of the files in `_guides/`, add its name to `ORDER` in `build.py`, rebuild, and add it to `sitemap.xml` and the Guides section of `index.html`. Fees and rules change, so check the guides against GOV.UK every few months and update the date in `build.py`.
+
+## The free deed poll maker
+
+`/deed-poll/` lets anyone fill in an unenrolled deed poll and print it or save it as a PDF. It all happens in the visitor's browser: nothing they type is sent anywhere or saved, and the privacy policy says so. If it ever starts sending or storing what people type, update the privacy policy first.
+
+The wording is GOV.UK's, copied exactly from [Make your own unenrolled deed poll](https://www.gov.uk/change-name-deed-poll/make-unenrolled-deed-poll) (Open Government Licence), and the name checks in `assets/deed-poll.js` follow the rules on [Change your name by deed poll](https://www.gov.uk/change-name-deed-poll). Check both when you check the guides, and update the "checked" date at the bottom of `_pages/deed-poll.html`.
+
+Don't edit `deed-poll/index.html` directly: change `_pages/deed-poll.html` and rebuild with `python3 _guides/build.py .`, which wraps it in the same header and footer as the guides. To add another tool page, add its slug to `PAGES` in `build.py`, with `_pages/<slug>.html`, `assets/<slug>.css` and `assets/<slug>.js`, and add it to `sitemap.xml`.
+
+The printed deed poll has Name Changer's logo at the foot of the page: `images/deed-poll-logo.png`, a copy of the email signature logo so the two can change separately.
+
+Its register-interest box is a copy of the home page's form (same Web3Forms key), and tells you a sign-up came from the deed poll page.
 
 ## The register-interest form
 
