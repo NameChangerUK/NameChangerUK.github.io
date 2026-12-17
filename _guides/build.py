@@ -4,6 +4,7 @@ pages (such as the free deed poll maker) from the fragments in _pages/.
 Usage, from the repo folder: python3 _guides/build.py .
 """
 
+import datetime
 import html
 import json
 import pathlib
@@ -133,8 +134,15 @@ def indent(block, n):
     return "\n".join(pad + line if line.strip() else "" for line in block.splitlines())
 
 
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
 for g in guides:
     url = f"{BASE}/guides/{g['slug']}/"
+    # A guide changed since the last check of them all says so with "updated: YYYY-MM-DD" at the top
+    updated_iso = g.get("updated", UPDATED_ISO)
     jsonld = [
         {
             "@context": "https://schema.org",
@@ -142,7 +150,7 @@ for g in guides:
             "headline": g["h1"],
             "description": g["description"],
             "mainEntityOfPage": url,
-            "dateModified": UPDATED_ISO,
+            "dateModified": updated_iso,
             "datePublished": UPDATED_ISO,
             "image": f"{BASE}/images/meta-cover.png",
             "author": ORG,
@@ -172,7 +180,7 @@ for g in guides:
 </nav>
 <article>
 <h1>{esc(g["h1"])}</h1>
-<p class="updated">Updated {UPDATED}. General information for England and Wales, not legal advice.</p>
+<p class="updated">Updated {long_date(updated_iso)}. General information for England and Wales, not legal advice.</p>
 {body}
 </article>
 <section class="related">

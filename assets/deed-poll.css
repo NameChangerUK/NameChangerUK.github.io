@@ -1,4 +1,5 @@
-/* Name Changer: the free deed poll maker at /deed-poll/ (on top of site.css) */
+/* Name Changer: the free deed poll maker at /deed-poll/ (on top of site.css). The deed itself is
+   styled as in the app (name-changer-app, app/globals.css): change both together. */
 
 .tool-intro,
 .tool-after {
@@ -27,76 +28,64 @@
   background: #fff4e5;
 }
 
-/* Form beside the preview */
-.dp-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px;
-  align-items: start;
+/* The names, then the deed. On a wide screen the notes on the deed sit in the space to its right. */
+.dp {
+  max-width: 680px;
 }
-.dp-form {
-  padding: 28px;
+.dp-names {
+  margin-bottom: 36px;
+  padding: 24px 24px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.page .dp-form h2,
+.page .dp-names h2,
 .page .dp-preview h2 {
   margin-top: 0;
+}
+/* Side by side, with each one's label, hint, box and error lined up with the other's */
+.dp-names-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 0 24px;
+}
+.dp-names-fields .field {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
 }
 .hint {
   margin: 0 0 6px;
   font-size: 0.875rem;
   color: var(--muted);
 }
-.field textarea {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1.5px solid #cfcce6;
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  resize: vertical;
-}
-.field textarea:focus {
-  border-color: var(--purple);
-  outline: 3px solid rgba(95, 77, 239, 0.25);
-  outline-offset: 0;
-}
 .field [aria-invalid="true"] {
   border-color: #b3261e;
 }
-.field .error {
+.error {
   margin: 6px 0 0;
   font-size: 0.875rem;
   font-weight: 700;
   color: #b3261e;
 }
-.dp-witnesses {
-  margin-bottom: 20px;
-}
-.dp-witnesses summary {
-  padding: 14px 0;
+.dp-error {
+  margin: 0 0 14px;
   font-size: 0.9375rem;
 }
-.dp-witnesses summary span {
-  margin-right: auto;
-  font-weight: 400;
+.dp-how {
+  margin: -4px 0 14px;
   color: var(--muted);
 }
-.dp-form .btn,
-.dp-print-again {
-  width: 100%;
-}
-.dp-print-again {
-  margin-top: 24px;
+.dp .actions {
+  margin-top: 28px;
 }
 .dp-status:not(:empty) {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--purple-soft);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 /* The deed poll itself, drawn as a sheet of A4 */
@@ -104,14 +93,14 @@
   display: flex;
   flex-direction: column;
   aspect-ratio: 210 / 297;
-  padding: 56px 52px;
+  padding: 48px 44px;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: #fff;
   box-shadow: var(--shadow);
   color: #111;
   font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
 }
 .deed p {
@@ -131,47 +120,135 @@
   font-size: 1.75em;
   font-weight: 400;
 }
-.deed .filled[data-kind="name"] {
+.deed .filled {
   font-weight: 700;
 }
+/* A name not typed yet: grey, not highlighted, as it's typed in the boxes above, not here */
 .deed .placeholder {
-  padding: 0 3px;
-  border-radius: 3px;
-  background: var(--purple-soft);
-  color: var(--purple-dark);
-}
-.deed .blank {
-  display: inline-block;
-  height: 1.2em;
-  border-bottom: 1px solid currentColor;
-  vertical-align: baseline;
-}
-.deed [data-kind="date"].blank {
-  width: 9em;
-}
-.deed [data-kind="name"].blank {
-  width: 13em;
-}
-.deed [data-kind="address"].blank {
-  width: calc(100% - 3em);
+  color: var(--muted);
+  cursor: pointer;
 }
 .deed-sigs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 36px;
-  margin-top: 2.5em;
+  gap: 32px 36px;
 }
-.deed-sig-line {
-  height: 3em;
-  border-bottom: 1px solid #111;
+.deed-sigs-title {
+  margin-top: 2.5em !important;
+  text-align: left;
+}
+.deed .deed-sigs {
+  margin-top: 1.1em;
+}
+/* Who signs, then a box to sign in: about the size of the boxes on the court's deed poll form
+   and lasting powers of attorney, a little taller, as small boxes cramp signatures */
+.deed-sig-box {
+  height: 3.6em;
+  margin-top: 4px;
+  border: 1px solid #111;
+  background: #fff;
 }
 .deed-sig p {
   margin: 6px 0 0;
   font-size: 0.875em;
   line-height: 1.4;
 }
+.deed .deed-sig > p:first-child {
+  margin: 0;
+}
+.deed-sig-who {
+  display: block;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #333;
+}
+/* A witness's name and address, or labelled boxes to write them in */
+.deed .deed-write {
+  margin: 8px 0 0;
+}
+.deed .deed-write-label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9em;
+  color: #555;
+}
+.deed .deed-write .dp-field {
+  display: block;
+}
+.print-only {
+  display: none;
+}
 
-/* Name Changer's logo, at the foot of the sheet */
+/* The gaps in the deed to type into */
+.deed .dp-field {
+  padding: 1px 3px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--purple-soft);
+  box-shadow: inset 0 -1px 0 var(--purple);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.deed .dp-field:hover {
+  background: #e4defc;
+}
+.deed .dp-field:focus {
+  background: #fff;
+}
+.deed .dp-field:empty::before {
+  content: attr(data-placeholder);
+  color: var(--purple-dark);
+}
+.deed .dp-field.is-invalid {
+  background: #fdecea;
+  box-shadow: inset 0 -2px 0 #b3261e;
+}
+.deed .dp-field.is-invalid:empty::before {
+  color: #b3261e;
+}
+/* So phones don't zoom in on them */
+@media (pointer: coarse) {
+  .deed .dp-field {
+    font-size: max(1em, 16px);
+  }
+}
+.dp-date-field {
+  position: relative;
+}
+.deed button.dp-field {
+  cursor: pointer;
+}
+/* Only there to open the calendar from */
+.dp-date-input {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.deed .dp-clear {
+  margin-left: 2px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--purple-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Name Changer's icon, at the foot of the sheet */
 .deed-brand {
   display: flex;
   align-items: center;
@@ -186,35 +263,144 @@
   flex-shrink: 0;
 }
 
+/* Notes on the deed poll, like comments on a shared document: under each part on a phone, and
+   beside it, to the right of the deed, on a wide screen */
+.deed .dp-comment {
+  margin: -0.4em 0 1.4em;
+  padding: 10px 12px;
+  border-left: 3px solid var(--purple);
+  border-radius: 8px;
+  background: var(--purple-soft);
+  color: var(--ink);
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.deed .dp-comment p {
+  margin: 0;
+}
+/* The icon, as a commenter's picture is */
+.deed .dp-comment-by {
+  margin-right: 6px;
+  vertical-align: -5px;
+}
+.deed .dp-comment-warning {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.deed .dp-comment-warning:empty {
+  display: none;
+}
+/* After the signatures there's no paragraph spacing to tuck into */
+@media (max-width: 1079px) {
+  .deed .deed-sigs + .dp-comment {
+    margin-top: 1.2em;
+  }
+}
+.dp-section {
+  border-radius: 4px;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+@media (min-width: 1080px) {
+  .dp-review {
+    position: relative;
+  }
+  .deed .dp-comment {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 40px);
+    /* As wide as the space beside the deed allows, up to 340px */
+    width: clamp(240px, calc(min(100vw, 1120px) - 788px), 340px);
+    margin: 0;
+    padding: 9px 12px;
+    border-left: 0;
+    border-radius: 10px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+  /* Pointing at a note shows which part it's about */
+  .dp-section:has(> .dp-comment:hover) {
+    background: #fff4c2;
+    box-shadow: 0 0 0 6px #fff4c2;
+  }
+  .deed .dp-section:has(> .dp-comment:hover) > .dp-comment {
+    box-shadow: 0 0 0 2px var(--purple), var(--shadow);
+  }
+}
+
 /* After the tool */
 .tool-after {
   margin-top: 64px;
 }
-.dp-steps {
+.tool-after > h2:first-child {
+  margin-top: 0;
+}
+.dp-steps,
+.need-enrol {
   padding-left: 1.25em;
 }
 .dp-steps li {
   margin-bottom: 0.6em;
 }
-.sources {
+.need-enrol li + li {
+  margin-top: 0.5em;
+}
+
+/* Comparing your own deed poll with an enrolled one */
+.compare-scroll {
+  margin: 8px 0 0;
+  overflow-x: auto;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.compare-table th,
+.compare-table td {
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.compare-table thead th {
+  font-size: 0.875rem;
+  color: var(--purple-dark);
+}
+.compare-table tbody th {
+  width: 22%;
+  font-weight: 700;
+}
+
+.tool-after .sources {
   margin-top: 40px;
   font-size: 0.875rem;
   color: var(--muted);
 }
-
-@media (max-width: 900px) {
-  .dp-layout {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 640px;
-  }
+.tool-after .sources ul {
+  padding-left: 1.25em;
 }
+.tool-after .sources li {
+  margin-bottom: 0.3em;
+}
+
 @media (max-width: 640px) {
-  .dp-form {
-    padding: 22px 18px;
+  .dp-names {
+    padding: 20px 18px 6px;
+  }
+  .dp-names-fields {
+    display: block;
+  }
+  .dp-names-fields .field {
+    display: block;
   }
   .deed {
     aspect-ratio: auto;
     padding: 28px 20px;
+    font-size: 0.875rem;
+  }
+  .compare-table {
     font-size: 0.875rem;
   }
 }
@@ -236,39 +422,58 @@
   .page {
     padding: 0;
   }
-  .container {
+  .container,
+  .dp {
     max-width: none;
     padding: 0;
   }
-  .dp-layout {
-    display: block;
-  }
   .deed {
     aspect-ratio: auto;
-    min-height: 250mm; /* fills the page, so the logo sits at the foot */
+    min-height: 250mm; /* fills the page, so the icon sits at the foot */
     padding: 0;
     border: 0;
     box-shadow: none;
     font-size: 12pt;
     line-height: 1.75;
   }
-  /* Anything still to fill in prints as a line to write on */
-  .deed .placeholder {
-    display: inline-block;
-    min-width: 13em;
-    height: 1.2em;
-    padding: 0;
-    border-radius: 0;
-    border-bottom: 1px solid #111;
-    background: none;
-    color: transparent;
-    vertical-align: baseline;
-    overflow: hidden;
-  }
-  .deed [data-kind="address"].placeholder {
-    width: calc(100% - 3em);
-  }
   .deed-sigs {
     break-inside: avoid;
+  }
+  .deed .dp-field {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    outline: none !important;
+    caret-color: transparent;
+  }
+  .deed .dp-field:empty::before {
+    content: none;
+  }
+  .deed .dp-field:empty {
+    display: inline-block;
+    width: 9em;
+    height: 1.2em;
+    border-bottom: 1px solid #111;
+    vertical-align: baseline;
+  }
+  .print-only {
+    display: inline;
+  }
+  /* Blank witness details print as boxes to write in, like the box to sign in */
+  .deed .deed-write .dp-field:empty {
+    display: block;
+    width: auto;
+    height: 2em;
+    border: 1px solid #111;
+  }
+  .deed .deed-write-address .dp-field:empty {
+    height: 3.6em;
+  }
+  .deed .deed-write:has(> .dp-field:not(:empty)) > .deed-write-label {
+    display: none;
+  }
+  .dp-date-input {
+    display: none;
   }
 }

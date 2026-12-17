@@ -20,7 +20,7 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 
 The guides at `/guides/` are written to be found on Google by people looking to change their name. Each one is checked against GOV.UK, links to its GOV.UK sources, and ends with a register-interest box.
 
-Don't edit the files in `guides/` directly. The text of each guide lives in `_guides/` (one file per guide, with its title, description and summary at the top), and `_guides/build.py` wraps them in the site's header, footer and search data. After changing a guide, or the header or footer in `index.html`, rebuild them all:
+Don't edit the files in `guides/` directly. The text of each guide lives in `_guides/` (one file per guide, with its title, description and summary at the top, and `updated: YYYY-MM-DD` if it's changed since they were all last checked), and `_guides/build.py` wraps them in the site's header, footer and search data. After changing a guide, or the header or footer in `index.html`, rebuild them all:
 
 ```
 python3 _guides/build.py .
@@ -30,13 +30,17 @@ To add a guide, copy one of the files in `_guides/`, add its name to `ORDER` in 
 
 ## The free deed poll maker
 
-`/deed-poll/` lets anyone fill in an unenrolled deed poll and print it or save it as a PDF. It all happens in the visitor's browser: nothing they type is sent anywhere or saved, and the privacy policy says so. If it ever starts sending or storing what people type, update the privacy policy first.
+`/deed-poll/` lets anyone fill in an unenrolled deed poll and print it or save it as a PDF. Visitors type their names above it and everything else straight onto the deed, with notes beside each part explaining it. It all happens in the visitor's browser: nothing they type is sent anywhere or saved, and the privacy policy says so. If it ever starts sending or storing what people type, update the privacy policy first.
 
-The wording is GOV.UK's, copied exactly from [Make your own unenrolled deed poll](https://www.gov.uk/change-name-deed-poll/make-unenrolled-deed-poll) (Open Government Licence), and the name checks in `assets/deed-poll.js` follow the rules on [Change your name by deed poll](https://www.gov.uk/change-name-deed-poll). Check both when you check the guides, and update the "checked" date at the bottom of `_pages/deed-poll.html`.
+It's the same deed poll as the app's (`components/deed-poll.tsx` and the deed poll styles in `app/globals.css` in name-changer-app), so change both together.
+
+The wording is GOV.UK's, from [Make your own unenrolled deed poll](https://www.gov.uk/change-name-deed-poll/make-unenrolled-deed-poll) (Open Government Licence), except that each witness's name and address go under their signature rather than in the last sentence. The name checks in `assets/deed-poll.js` follow the rules on [Change your name by deed poll](https://www.gov.uk/change-name-deed-poll). Check both when you check the guides, and update the "checked" date at the bottom of `_pages/deed-poll.html`.
+
+The page, and the deed poll guide, name the organisations that only accept an enrolled deed poll, or want a passport or driving licence with one you've made yourself. They come from each organisation's own page, listed in its sources, and match `content/enrol-only.ts` in the app. Re-check them every 6 months, and when the letters sent on 17 December 2026 get replies.
 
 Don't edit `deed-poll/index.html` directly: change `_pages/deed-poll.html` and rebuild with `python3 _guides/build.py .`, which wraps it in the same header and footer as the guides. To add another tool page, add its slug to `PAGES` in `build.py`, with `_pages/<slug>.html`, `assets/<slug>.css` and `assets/<slug>.js`, and add it to `sitemap.xml`.
 
-The printed deed poll has Name Changer's logo at the foot of the page: `images/deed-poll-logo.png`, a copy of the email signature logo so the two can change separately.
+The deed poll's notes and the foot of the printed page show Name Changer's round icon, `images/deed-poll-icon.png`: `images/favicon.png` cut to a circle with clear corners, so it prints round.
 
 Its register-interest box is a copy of the home page's form (same Web3Forms key), and tells you a sign-up came from the deed poll page.
 

@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Free deed poll: make your own in minutes | Name Changer</title>
-    <meta name="description" content="Make a free deed poll for England and Wales in GOV.UK&#x27;s wording, then print it, sign it and have it witnessed. Nothing you type leaves your device." />
+    <meta name="description" content="Make a free deed poll for England and Wales, based on GOV.UK&#x27;s wording, then print it, sign it and have it witnessed. Nothing you type leaves your device." />
     <link rel="canonical" href="https://namechanger.co.uk/deed-poll/" />
     <meta name="theme-color" content="#5f4def" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://namechanger.co.uk/deed-poll/" />
     <meta property="og:title" content="Free deed poll: make your own in minutes" />
-    <meta property="og:description" content="Make a free deed poll for England and Wales in GOV.UK&#x27;s wording, then print it, sign it and have it witnessed. Nothing you type leaves your device." />
+    <meta property="og:description" content="Make a free deed poll for England and Wales, based on GOV.UK&#x27;s wording, then print it, sign it and have it witnessed. Nothing you type leaves your device." />
     <meta property="og:image" content="https://namechanger.co.uk/images/meta-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Make your free deed poll",
-    "description": "Make a free deed poll for England and Wales in GOV.UK's wording, then print it, sign it and have it witnessed. Nothing you type leaves your device.",
+    "description": "Make a free deed poll for England and Wales, based on GOV.UK's wording, then print it, sign it and have it witnessed. Nothing you type leaves your device.",
     "url": "https://namechanger.co.uk/deed-poll/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
@@ -125,9 +125,9 @@
           </nav>
           <h1>Make your free deed poll</h1>
           <p class="lead">
-            Fill in your details and we'll set out your deed poll in the wording GOV.UK gives, ready to
-            print, sign and have witnessed. It's free, and what you type stays on your device: it isn't
-            sent to us or saved.
+            Type your names, then fill in the rest straight onto your deed poll, ready to print, sign and
+            have witnessed. It's free, it's based on the wording GOV.UK gives, and what you type stays on
+            your device: it isn't sent to us or saved.
           </p>
           <div class="tool-who">
             <p>
@@ -163,163 +163,188 @@
           </p>
         </noscript>
 
-        <div class="dp-layout">
-          <form id="deed-form" class="dp-form no-print" novalidate>
-            <h2>Your details</h2>
-            <div class="field">
-              <label for="dp-old">Your current full name</label>
-              <p class="hint" id="dp-old-hint">
-                All your names as they are now, including any middle names. Leave out titles such as Mr or
-                Dr.
-              </p>
-              <input
-                id="dp-old"
-                name="old"
-                type="text"
-                autocomplete="name"
-                required
-                aria-describedby="dp-old-hint dp-old-error"
-              />
-              <p class="error" id="dp-old-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="dp-new">Your new full name</label>
-              <p class="hint" id="dp-new-hint">
-                Letters and spaces only, apart from hyphens and apostrophes (as in O'Hara).
-              </p>
-              <input
-                id="dp-new"
-                name="new"
-                type="text"
-                autocomplete="off"
-                required
-                aria-describedby="dp-new-hint dp-new-error"
-              />
-              <p class="error" id="dp-new-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="dp-address">Your address</label>
-              <p class="hint" id="dp-address-hint">Including your postcode.</p>
-              <textarea
-                id="dp-address"
-                name="address"
-                rows="3"
-                autocomplete="street-address"
-                required
-                aria-describedby="dp-address-hint dp-address-error"
-              ></textarea>
-              <p class="error" id="dp-address-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="dp-date">Date you'll sign it <span>(optional)</span></label>
-              <p class="hint" id="dp-date-hint">
-                Leave this blank to write the date by hand on the day you sign.
-              </p>
-              <input id="dp-date" name="date" type="date" aria-describedby="dp-date-hint" />
-            </div>
-            <details class="dp-witnesses">
-              <summary>Your witnesses' details <span>(optional)</span></summary>
-              <p class="hint">
-                Leave these blank and your witnesses can write in their names and addresses when they sign.
-              </p>
+        <div class="dp">
+          <form id="deed-form" class="dp-names no-print" novalidate>
+            <h2>Your names</h2>
+            <div class="dp-names-fields">
               <div class="field">
-                <label for="dp-w1name">Witness 1: full name</label>
-                <input id="dp-w1name" name="w1name" type="text" autocomplete="off" />
+                <label for="dp-old">Your current full name</label>
+                <p class="hint" id="dp-old-hint">
+                  All your names as they are now, including any middle names. Leave out titles such as Mr
+                  or Dr.
+                </p>
+                <input
+                  id="dp-old"
+                  name="old"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  aria-describedby="dp-old-hint dp-old-error"
+                />
+                <p class="error" id="dp-old-error" hidden></p>
               </div>
               <div class="field">
-                <label for="dp-w1address">Witness 1: address</label>
-                <textarea id="dp-w1address" name="w1address" rows="3" autocomplete="off"></textarea>
+                <label for="dp-new">Your new full name</label>
+                <p class="hint" id="dp-new-hint">
+                  Letters and spaces only, apart from hyphens and apostrophes (as in O'Hara).
+                </p>
+                <input
+                  id="dp-new"
+                  name="new"
+                  type="text"
+                  autocomplete="off"
+                  required
+                  aria-describedby="dp-new-hint dp-new-error"
+                />
+                <p class="error" id="dp-new-error" hidden></p>
               </div>
-              <div class="field">
-                <label for="dp-w2name">Witness 2: full name</label>
-                <input id="dp-w2name" name="w2name" type="text" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="dp-w2address">Witness 2: address</label>
-                <textarea id="dp-w2address" name="w2address" rows="3" autocomplete="off"></textarea>
-              </div>
-            </details>
-            <button class="btn btn-primary" type="submit">Print or save as PDF</button>
-            <p class="small-print">
-              Nothing you type is sent anywhere or saved, so if you close this page you'll need to fill it
-              in again.
-            </p>
-            <div class="dp-status" role="status" aria-live="polite"></div>
+            </div>
           </form>
 
           <section class="dp-preview" aria-labelledby="dp-preview-title">
             <h2 id="dp-preview-title" class="no-print">Your deed poll</h2>
-            <article class="deed" id="deed">
-              <p class="deed-kicker">Deed poll</p>
-              <h3 class="deed-title">Name change deed</h3>
-              <p>
-                I <span data-field="old" data-kind="name"></span> of
-                <span data-field="address" data-kind="address"></span> have given up my name
-                <span data-field="old" data-kind="name"></span> and have adopted for all purposes the name
-                <span data-field="new" data-kind="name"></span>.
-              </p>
-              <p>
-                Where applicable, I have informed the police that I have given up my name
-                <span data-field="old" data-kind="name"></span> and have adopted the name
-                <span data-field="new" data-kind="name"></span> and understand that a failure to do so is a
-                criminal offence.
-              </p>
-              <p>
-                I also understand that when I apply for official documents in my new name, such as a
-                British Passport, the relevant authorities may check the history and validity of my old
-                name <span data-field="old" data-kind="name"></span> and new name
-                <span data-field="new" data-kind="name"></span>. They may also check the information in any
-                other supporting documents they have requested.
-              </p>
-              <p>
-                Signed as a deed on <span data-field="date" data-kind="date"></span> as
-                <span data-field="old" data-kind="name"></span> and
-                <span data-field="new" data-kind="name"></span> in the presence of
-                <span data-field="w1name" data-kind="name"></span> of
-                <span data-field="w1address" data-kind="address"></span>, and
-                <span data-field="w2name" data-kind="name"></span> of
-                <span data-field="w2address" data-kind="address"></span>.
-              </p>
-              <div class="deed-sigs">
-                <div class="deed-sig">
-                  <div class="deed-sig-line"></div>
-                  <p><span data-field="new" data-kind="name"></span> (new name)</p>
+            <p class="dp-how no-print" id="dp-how">
+              Your names come from the boxes above. Then fill in the highlighted parts: only your address is
+              needed, and anything you leave blank prints as a line to write on by hand.
+            </p>
+            <p class="error dp-error no-print" id="dp-address-error" hidden></p>
+            <div class="dp-review">
+              <article class="deed" id="deed">
+                <p class="deed-kicker">Deed poll</p>
+                <h3 class="deed-title">Name change deed</h3>
+                <div class="dp-section">
+                  <p>
+                    I <span data-name="old"></span> of
+                    <span id="dp-address" class="dp-field" data-address data-placeholder="your address, with postcode" role="textbox" aria-label="Your address, including your postcode" spellcheck="false"></span>
+                    have given up my name <span data-name="old"></span> and have adopted for all purposes
+                    the name <span data-name="new"></span>.
+                  </p>
+                  <aside class="dp-comment no-print" aria-label="Note from Name Changer">
+                    <p>
+                      <img class="dp-comment-by" src="/images/deed-poll-icon.png" alt="" width="20" height="20" />
+                      This is your change of name. &ldquo;For all purposes&rdquo; means you'll use your new
+                      name for everything.
+                    </p>
+                  </aside>
                 </div>
-                <div class="deed-sig">
-                  <div class="deed-sig-line"></div>
-                  <p><span data-field="old" data-kind="name"></span> (old name)</p>
+                <div class="dp-section">
+                  <p>
+                    Where applicable, I have informed the police that I have given up my name
+                    <span data-name="old"></span> and have adopted the name <span data-name="new"></span>
+                    and understand that a failure to do so is a criminal offence.
+                  </p>
+                  <aside class="dp-comment no-print" aria-label="Note from Name Changer">
+                    <p>
+                      <img class="dp-comment-by" src="/images/deed-poll-icon.png" alt="" width="20" height="20" />
+                      Only for registered sex, violent and terrorist offenders, who must tell the police
+                      within 3 days. Every deed poll says it, so it says nothing about you.
+                    </p>
+                  </aside>
                 </div>
-                <div class="deed-sig">
-                  <div class="deed-sig-line"></div>
-                  <p>Witness 1</p>
+                <div class="dp-section">
+                  <p>
+                    I also understand that when I apply for official documents in my new name, such as a
+                    British Passport, the relevant authorities may check the history and validity of my old
+                    name <span data-name="old"></span> and new name <span data-name="new"></span>. They may
+                    also check the information in any other supporting documents they have requested.
+                  </p>
+                  <aside class="dp-comment no-print" aria-label="Note from Name Changer">
+                    <p>
+                      <img class="dp-comment-by" src="/images/deed-poll-icon.png" alt="" width="20" height="20" />
+                      Organisations such as HM Passport Office may check your old and new names, and your
+                      documents, before issuing anything in your new name.
+                    </p>
+                  </aside>
                 </div>
-                <div class="deed-sig">
-                  <div class="deed-sig-line"></div>
-                  <p>Witness 2</p>
+                <div class="dp-section">
+                  <p>
+                    Signed as a deed on
+                    <span class="dp-date-field"><button type="button" id="dp-date" class="dp-field" data-placeholder="date" aria-label="Date you’ll sign it: blank, to write in by hand"></button><input class="dp-date-input" type="date" tabindex="-1" aria-hidden="true" aria-label="Date you’ll sign it" /><button type="button" class="dp-clear no-print" aria-label="Clear the date" hidden>&times;</button></span>
+                    as <span data-name="old"></span> and <span data-name="new"></span> in the presence of
+                    the witnesses who have signed below.
+                  </p>
+                  <aside class="dp-comment no-print" aria-label="Note from Name Changer">
+                    <p>
+                      <img class="dp-comment-by" src="/images/deed-poll-icon.png" alt="" width="20" height="20" />
+                      Signing it in front of 2 witnesses aged 18 or over makes it legal. Some organisations
+                      won't accept a close relative or someone you live with. Fill in any blank lines by
+                      hand.
+                    </p>
+                  </aside>
                 </div>
-              </div>
-              <footer class="deed-brand">
-                <img src="/images/deed-poll-logo.png" alt="Name Changer" width="48" height="24" />
-                <span>Made with Name Changer's free deed poll maker at namechanger.co.uk</span>
-              </footer>
-            </article>
-            <button class="btn btn-primary dp-print-again no-print" type="submit" form="deed-form">
-              Print or save as PDF
-            </button>
+                <div class="dp-section">
+                  <p class="deed-kicker deed-sigs-title">Signatures</p>
+                  <div class="deed-sigs">
+                    <div class="deed-sig">
+                      <p><span class="deed-sig-who">Signed in my new name</span></p>
+                      <div class="deed-sig-box"></div>
+                      <p><span data-name="new"></span></p>
+                    </div>
+                    <div class="deed-sig">
+                      <p><span class="deed-sig-who">Signed in my old name</span></p>
+                      <div class="deed-sig-box"></div>
+                      <p><span data-name="old"></span></p>
+                    </div>
+                    <div class="deed-sig">
+                      <p><span class="deed-sig-who">Signed by witness 1</span></p>
+                      <div class="deed-sig-box"></div>
+                      <p class="deed-write">
+                        <span class="deed-write-label">Name<span class="print-only">, in capitals</span></span>
+                        <span id="dp-w1name" class="dp-field" data-placeholder="full name" role="textbox" aria-label="Witness 1’s full name" spellcheck="false"></span>
+                      </p>
+                      <p class="deed-write deed-write-address">
+                        <span class="deed-write-label">Address<span class="print-only">, with postcode</span></span>
+                        <span id="dp-w1address" class="dp-field" data-address data-placeholder="address" role="textbox" aria-label="Witness 1’s address" spellcheck="false"></span>
+                      </p>
+                    </div>
+                    <div class="deed-sig">
+                      <p><span class="deed-sig-who">Signed by witness 2</span></p>
+                      <div class="deed-sig-box"></div>
+                      <p class="deed-write">
+                        <span class="deed-write-label">Name<span class="print-only">, in capitals</span></span>
+                        <span id="dp-w2name" class="dp-field" data-placeholder="full name" role="textbox" aria-label="Witness 2’s full name" spellcheck="false"></span>
+                      </p>
+                      <p class="deed-write deed-write-address">
+                        <span class="deed-write-label">Address<span class="print-only">, with postcode</span></span>
+                        <span id="dp-w2address" class="dp-field" data-address data-placeholder="address" role="textbox" aria-label="Witness 2’s address" spellcheck="false"></span>
+                      </p>
+                    </div>
+                  </div>
+                  <aside class="dp-comment no-print" aria-label="Note from Name Changer">
+                    <p>
+                      <img class="dp-comment-by" src="/images/deed-poll-icon.png" alt="" width="20" height="20" />
+                      Sign both by hand, with a pen, while your witnesses watch: on the left in your new
+                      name, on the right in your old name. Then each witness signs, with their name and
+                      address under their signature.
+                    </p>
+                    <p class="dp-comment-warning" role="status"></p>
+                  </aside>
+                </div>
+                <footer class="deed-brand">
+                  <img src="/images/deed-poll-icon.png" alt="" width="24" height="24" />
+                  <span>Made with Name Changer's free deed poll maker at namechanger.co.uk</span>
+                </footer>
+              </article>
+            </div>
+            <div class="actions no-print">
+              <button class="btn btn-primary" type="submit" form="deed-form">Print or save as PDF</button>
+            </div>
+            <div class="dp-status no-print" role="status" aria-live="polite"></div>
           </section>
         </div>
 
         <div class="tool-after no-print">
-          <h2>How to sign your deed poll</h2>
+          <h2>How to sign it</h2>
           <ol class="dp-steps">
             <li>
-              <strong>Print it</strong> on plain white A4 paper. Some organisations want to see an original
-              rather than a copy, so you may want to print a few and sign each one: every copy you sign and
-              have witnessed is an original.
+              <strong>Print it</strong> on ordinary printer paper: it doesn't need special paper, a stamp or
+              a seal. DVLA and HM Passport Office want to see an original rather than a copy, so you may
+              want to print a few and sign each one: every copy you sign and have witnessed is an original.
             </li>
             <li>
-              <strong>Sign it while your two witnesses watch</strong>, once in your new name and once in
-              your old name.
+              <strong>Sign it by hand while your two witnesses watch</strong>, twice: once in your new name
+              and once in your old name. Any colour of pen will do, but a digital signature won't: HM
+              Passport Office only accepts signatures made by hand.
             </li>
             <li>
               <strong>Your witnesses sign it too</strong>, and write in their names and addresses if you
@@ -328,12 +353,100 @@
               neighbours or colleagues.
             </li>
             <li><strong>Write in the date</strong> you signed it, if you left it blank.</li>
+            <li>
+              <strong>Keep it flat and clean, and don't laminate it.</strong> HM Passport Office won't
+              accept damaged documents, and DVLA won't accept laminated ones.
+            </li>
           </ol>
+
+          <h2 id="enrolled">Your own deed poll, or an enrolled one?</h2>
           <p>
-            You can use your deed poll as proof of your new name straight away. Some organisations, such as
-            some banks, mobile phone companies and energy suppliers, may only accept an enrolled deed poll,
-            so check with any you're unsure about.
-            <a href="/guides/change-your-name-by-deed-poll/">Read our deed poll guide</a>.
+            Under common law in England and Wales, your name is the one you're generally known by, so you
+            can change it just by using a new one. A deed poll is the evidence organisations ask for. Both
+            kinds are legal, and most people make their own: fewer than 1 in 100 deed polls are enrolled
+            with the High Court.
+          </p>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <caption class="visually-hidden">How your own deed poll and an enrolled deed poll compare</caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col">Your own deed poll</th>
+                  <th scope="col">Enrolled deed poll</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Cost</th>
+                  <td>Free</td>
+                  <td>
+                    &pound;53.05, plus a small fee for swearing a declaration in front of a solicitor or
+                    court officer
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Ready to use</th>
+                  <td>As soon as you've signed it</td>
+                  <td>When the court sends it back, which can take several months</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accepted by</th>
+                  <td>
+                    HM Passport Office, DVLA and most organisations. Some banks also want your passport or
+                    driving licence in your new name, so update those first
+                  </td>
+                  <td>The same organisations, and the few that only accept an enrolled one</td>
+                </tr>
+                <tr>
+                  <th scope="row">Public</th>
+                  <td>No: only the organisations you show it to see it</td>
+                  <td>Yes: your new and old names and your address are published in The Gazette</td>
+                </tr>
+                <tr>
+                  <th scope="row">Record kept</th>
+                  <td>Only the copies you keep</td>
+                  <td>The court keeps a copy and can make more. Older ones are kept by The National Archives</td>
+                </tr>
+                <tr>
+                  <th scope="row">Family history</th>
+                  <td>Hard to trace: most deed polls that aren't enrolled don't survive</td>
+                  <td>
+                    Easy to trace: the Gazette notice is searchable online, so your descendants and family
+                    historians can find your change of name
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Who can</th>
+                  <td>Anyone 16 or over</td>
+                  <td>
+                    British and Commonwealth citizens 18 or over, with someone who's known them for 10 years
+                    to vouch for them
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="need-enrol">Do you need to enrol?</h2>
+          <p>
+            Probably not. HM Passport Office, DVLA and most organisations accept a deed poll you've made
+            yourself. You may need an enrolled one if:
+          </p>
+          <ul class="need-enrol">
+            <li>
+              you have a loan or account with Zopa or Danske Bank, or an annuity with Just Retirement: they
+              only accept an enrolled deed poll
+            </li>
+            <li>
+              you won't have a passport or driving licence in your new name, and you bank with Lloyds,
+              Halifax, Santander, TSB or Chase UK: without one, they ask for an enrolled deed poll
+            </li>
+          </ul>
+          <p>
+            GOV.UK says some phone and energy companies may only accept an enrolled deed poll, but none of
+            the main ones we checked say so. Making your own now doesn't stop you enrolling your change of
+            name later.
           </p>
 
           <aside class="cta-box">
@@ -382,10 +495,10 @@
           <details>
             <summary>Is a deed poll I make myself legal?</summary>
             <p>
-              Yes. If you're 16 or over you can make your own deed poll, called an unenrolled deed poll,
-              and use it straight away as proof of your new name. You don't need a solicitor. This one uses
-              the wording GOV.UK gives. A few organisations may not accept a deed poll you've made yourself,
-              so check with any you're unsure about.
+              Yes. Under common law in England and Wales, your name is the one you're generally known by,
+              and a deed poll is the evidence of your change. If you're 16 or over you can make your own,
+              called an unenrolled deed poll, and use it straight away. You don't need a solicitor. HM
+              Passport Office and DVLA accept one, and so do most organisations.
             </p>
           </details>
           <details>
@@ -405,15 +518,6 @@
             </p>
           </details>
           <details>
-            <summary>Do I need to enrol my deed poll?</summary>
-            <p>
-              Most people don't. Enrolling puts your name change on public record with the High Court. You
-              need to be 18 or over, it costs &pound;53.05 and can take several months, and your old and
-              new names and your address are published in The Gazette. Some banks, mobile phone companies
-              and energy suppliers may only accept an enrolled deed poll.
-            </p>
-          </details>
-          <details>
             <summary>Can I enrol it later?</summary>
             <p>
               Yes, once you're 18, but not by sending in this deed poll: the High Court doesn't stamp one
@@ -423,10 +527,11 @@
             <p>
               You sign the court's form in front of 2 witnesses, as with this one. You'll also need a copy
               of your birth certificate, passport or naturalisation certificate, and a statutory
-              declaration from someone who knows you, who must also be a British or Commonwealth citizen.
-              The declaration and a cover sheet for your documents are signed in front of a solicitor or
-              another authorised witness, who may charge a fee. Once it's approved, the Deed Poll Office
-              seals your deed and posts it back to you.
+              declaration from someone who's known you for 10 years, who must also be a British or
+              Commonwealth citizen. The declaration and a cover sheet for your documents are signed in
+              front of a solicitor or another authorised witness, who may charge a fee. Once it's approved,
+              the Deed Poll Office seals your deed and posts it back to you. It costs &pound;53.05, and
+              your old and new names and your address are published in The Gazette.
               <a href="https://www.gov.uk/change-name-deed-poll/enrol-a-deed-poll-with-the-courts"
                 >GOV.UK explains how to enrol</a
               >.
@@ -470,15 +575,102 @@
             </p>
           </details>
 
-          <p class="sources">
-            The deed poll wording comes from
-            <a href="https://www.gov.uk/change-name-deed-poll/make-unenrolled-deed-poll"
-              >GOV.UK: Make your own unenrolled deed poll</a
-            >, checked 12 December 2026. Contains public sector information licensed under the
-            <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-              >Open Government Licence v3.0</a
-            >. General information for England and Wales, not legal advice.
-          </p>
+          <div class="sources">
+            <p>
+              The deed poll wording comes from
+              <a href="https://www.gov.uk/change-name-deed-poll/make-unenrolled-deed-poll"
+                >GOV.UK: Make your own unenrolled deed poll</a
+              >, checked 12 December 2026, except that each witness's name and address go under their
+              signature rather than in the last sentence. Contains public sector information licensed under
+              the
+              <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+                >Open Government Licence v3.0</a
+              >. General information for England and Wales, not legal advice.
+            </p>
+            <p>
+              Which deed polls organisations accept comes from their own pages and forms, checked 17
+              December 2026:
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.legislation.gov.uk/uksi/1994/604/note/made"
+                  >The Enrolment of Deeds (Change of Name) Regulations 1994: explanatory note</a
+                >
+              </li>
+              <li><a href="https://www.gov.uk/change-name-deed-poll">GOV.UK: Change your name by deed poll</a></li>
+              <li>
+                <a href="https://www.gov.uk/change-name-deed-poll/enrol-a-deed-poll-with-the-courts"
+                  >GOV.UK: Enrol a deed poll with the courts</a
+                >
+              </li>
+              <li>
+                <a href="https://www.thegazette.co.uk/all-notices/content/104402"
+                  >The Gazette: Can you see all deed poll name changes in The Gazette?</a
+                >
+              </li>
+              <li>
+                <a href="https://www.gov.uk/government/publications/names-evidence-to-change-a-name-caseworker-guidance/names-evidence-to-change-a-name-accessible"
+                  >HM Passport Office: Names: evidence to change a name</a
+                >
+              </li>
+              <li>
+                <a href="https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+                  >HM Passport Office: Guidance for paper passport applications</a
+                >
+              </li>
+              <li>
+                <a href="https://www.gov.uk/change-name-driving-licence"
+                  >GOV.UK: Change the name or gender on your driving licence</a
+                >
+              </li>
+              <li>
+                <a href="https://www.gov.uk/government/publications/enrol-a-deed-poll-with-the-court-to-change-your-name-form-loc020/how-to-complete-the-adult-deed-poll-form"
+                  >HMCTS: How to complete the adult deed poll form (LOC020)</a
+                >
+              </li>
+              <li>
+                <a href="https://www.gov.uk/government/publications/statutory-declaration-for-changing-your-name-by-deed-poll-form-loc021/how-to-complete-the-adult-deed-poll-statutory-declaration"
+                  >HMCTS: How to complete the adult deed poll statutory declaration (LOC021)</a
+                >
+              </li>
+              <li>
+                <a href="https://www.zopa.com/help/article/how-do-i-update-the-name-linked-to-my-account"
+                  >Zopa: How do I update the name linked to my account?</a
+                >
+              </li>
+              <li>
+                <a href="https://danskebank.co.uk/personal/help/updating-your-personal-details"
+                  >Danske Bank: Updating your personal details</a
+                >
+              </li>
+              <li>
+                <a href="https://www.wearejust.co.uk/globalassets/just-retirement/documents/change-in-marital-status-andor-name-form-cross-products-60064.2.pdf"
+                  >Just Retirement: Change your personal details (form)</a
+                >
+              </li>
+              <li>
+                <a href="https://www.chase.co.uk/gb/en/support/legal-name-change/">Chase UK: Legal name change</a>
+              </li>
+              <li>
+                <a href="https://www.lloydsbank.com/help-guidance/everyday-banking/profile-and-settings/change-your-details.html"
+                  >Lloyds: Change your personal details</a
+                >
+              </li>
+              <li>
+                <a href="https://www.halifax.co.uk/brand-change.html"
+                  >Halifax: The Halifax brand is changing to Lloyds</a
+                >
+              </li>
+              <li>
+                <a href="https://www.santander.co.uk/personal/support/customer-support/changing-your-details"
+                  >Santander: Changing your details</a
+                >
+              </li>
+              <li>
+                <a href="https://www.tsb.co.uk/help/change-of-address.html">TSB: Change of name or address</a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </main>
