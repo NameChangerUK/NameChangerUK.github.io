@@ -118,13 +118,17 @@ def tail(extra=""):
 ORG = {"@type": "Organization", "name": "Name Changer", "url": BASE + "/"}
 
 CTA = """<aside class="cta-box">
-  <h2>Let us do the admin</h2>
+  <h2>Make your plan, free</h2>
   <p>
-    Name Changer will prepare the paperwork for everyone who needs to know your new name, and can
-    send most of it for you.
-    We're launching soon: register your interest to be first in line.
+    Answer a few questions and we'll put everyone you need to tell in the right order, with the
+    proof each one needs. What you type stays on your device.
   </p>
-  <a class="btn btn-primary" href="/#register">Register my interest</a>
+  <a class="btn btn-primary" href="https://app.namechanger.co.uk/">Make my plan</a>
+  <p class="cta-more">
+    Want us to do the admin? Name Changer will prepare the paperwork for everyone who needs to know
+    your new name, and can send most of it for you.
+    <a href="/#register">Register your interest</a> to be first in line.
+  </p>
 </aside>
 """
 

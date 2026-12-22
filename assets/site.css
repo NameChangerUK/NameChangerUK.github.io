@@ -219,6 +219,19 @@ p {
 }
 
 /* Register form */
+/* Start now: the plan, in the app */
+.hero-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 24px 0 0;
+}
+.hero-start span {
+  flex: 1 1 14em;
+  max-width: 22em;
+  opacity: 0.95;
+}
 .register-form {
   margin-top: 28px;
   padding: 28px;
@@ -693,7 +706,11 @@ details p {
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.footer-links a {
+  white-space: nowrap;
 }
 
 /* Guide cards (home page and guides index) */
@@ -804,6 +821,19 @@ details p {
 }
 .cta-box h2 {
   margin-top: 0;
+}
+.cta-more {
+  margin: 20px 0 0;
+  font-size: 0.9375rem;
+}
+.how-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+  margin: 40px 0 0;
+  font-weight: 700;
 }
 .related {
   margin-top: 48px;

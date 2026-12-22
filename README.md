@@ -16,6 +16,10 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 - `deed-poll/`: the free deed poll maker, built from `_pages/deed-poll.html` with its own `assets/deed-poll.css` and `assets/deed-poll.js` (see below).
 - `404.html`, `robots.txt`, `sitemap.xml`: the not-found page and files for search engines.
 
+## Links to the app
+
+The app, where people make their plan, is at https://app.namechanger.co.uk (its own repo, name-changer-app). The site links to it from the home page (the hero, "How it will work" and the launch question in the FAQs), the footer, the box at the end of every guide (`CTA` in `_guides/build.py`), the top of the who-to-tell guide, and the deed poll page's "Next" box. If its address changes, change them all: `grep -rn app.namechanger.co.uk --include=*.html --include=*.py .`
+
 ## Guides
 
 The guides at `/guides/` are written to be found on Google by people looking to change their name. Each one is checked against GOV.UK, links to its GOV.UK sources, and ends with a register-interest box.
