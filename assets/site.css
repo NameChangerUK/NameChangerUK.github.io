@@ -108,7 +108,7 @@ p {
 
 /* Focus, as in the app and on GOV.UK: yellow round the control, then a dark ring. Yellow alone is
    only 1.6:1 against white, so the dark ring is what stands out from the page (15.6:1 against
-   white, 14.2:1 against the pale purple), and the yellow from purple buttons (3.4:1). */
+   white, 14.1:1 against the pale purple), and the yellow from purple buttons (3.4:1). */
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
@@ -770,6 +770,12 @@ details p {
 .guide-cards a:hover {
   border-color: var(--purple);
   box-shadow: var(--shadow);
+}
+/* The hover shadow would replace the yellow of the focus ring, so keep both */
+.guide-cards a:hover:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--focus),
+    var(--shadow);
 }
 .guide-cards a > h2,
 .guide-cards a > h3 {
