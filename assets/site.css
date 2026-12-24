@@ -113,6 +113,9 @@ p {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--focus);
+  /* A link that wraps onto a second line gets the yellow all the way round each line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* On purple the dark ring is only 2.8:1, so it goes inside and the yellow outside (3.4:1). The
    sign-up form in the hero is a white card, so it keeps the usual ring. */

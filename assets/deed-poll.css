@@ -257,10 +257,15 @@
   margin-left: 2px;
   padding: 0 4px;
   border: 0;
+  border-radius: 3px;
   background: none;
   color: var(--purple-dark);
   font: inherit;
+  text-align: center;
   cursor: pointer;
+}
+.deed .dp-clear:hover {
+  background: #e4defc;
 }
 
 /* Name Changer's icon, at the foot of the sheet */
