@@ -73,3 +73,36 @@ if (form) {
     }
   });
 }
+
+// Phone menu: the Menu button shows and hides the links (site.css hides the button on wider
+// screens, and without JavaScript, where the links are always shown).
+const menuButton = document.querySelector(".menu-button");
+const menu = menuButton && document.getElementById(menuButton.getAttribute("aria-controls"));
+
+if (menu) {
+  const header = menuButton.closest("header");
+  const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const setOpen = open => menuButton.setAttribute("aria-expanded", String(open));
+
+  menuButton.addEventListener("click", () => setOpen(!isOpen()));
+
+  // Escape closes it and puts you back on the button
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      menuButton.focus();
+    }
+  });
+
+  // Close it after picking a link, or on clicking or tabbing away, so it never covers the page
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target)) setOpen(false);
+  });
+  header.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+  });
+  matchMedia("(min-width: 641px)").addEventListener("change", () => setOpen(false));
+}

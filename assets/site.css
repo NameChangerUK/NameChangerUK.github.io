@@ -886,12 +886,6 @@ details p {
     gap: 12px;
     min-height: 64px;
   }
-  .site-header nav {
-    display: none;
-  }
-  .site-header .btn {
-    margin-left: auto;
-  }
   .brand img {
     width: 96px;
   }
@@ -927,5 +921,115 @@ details p {
   }
   .footer-links {
     gap: 16px;
+  }
+}
+
+/* Phone menu. On phones the links fold away behind a Menu button, which assets/site.js opens and
+   closes. Without JavaScript the button stays hidden and the links sit in a row under the logo,
+   so the page never changes shape as it loads. Kept in its own block, apart from the header and
+   focus rules above. */
+.menu-button {
+  display: none;
+}
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 128px; /* room for the row of links */
+  }
+  .nav {
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0; /* the logo gets smaller, rather than the buttons wrapping, on a small screen */
+    max-width: 96px;
+    min-width: 56px;
+    min-height: 64px;
+    margin-right: auto;
+  }
+  .brand img {
+    width: 100%;
+  }
+  .site-header .btn-small,
+  .menu-button {
+    flex: none;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .site-header nav {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 0;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+}
+@media (max-width: 359px) {
+  .nav {
+    column-gap: 6px;
+  }
+  .site-header .btn-small,
+  .menu-button {
+    padding: 8px 10px;
+  }
+}
+/* With JavaScript: the links open in a panel over the page, so nothing below moves */
+@media (max-width: 640px) and (scripting: enabled) {
+  html {
+    scroll-padding-top: 88px;
+  }
+  .menu-button {
+    display: inline-block;
+    border: 2px solid var(--white);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .menu-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .menu-button[aria-expanded="true"] {
+    background: var(--purple-dark); /* pressed in, and not mistaken for Register interest */
+  }
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: 4px 16px 12px;
+    background: var(--purple);
+    box-shadow: var(--shadow);
+  }
+  .menu-button[aria-expanded="true"] ~ nav {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+  }
+  .nav-links li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .nav-links a {
+    display: block;
+    padding: 12px 0;
+    font-size: 1.0625rem;
   }
 }
