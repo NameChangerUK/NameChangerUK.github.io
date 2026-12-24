@@ -23,6 +23,7 @@
   --muted: #5d5b72;
   --line: #e3e1f3;
   --white: #ffffff;
+  --focus: #ffbf47;
   --radius: 14px;
   --shadow: 0 10px 30px rgba(35, 33, 58, 0.12);
 }
@@ -105,9 +106,35 @@ p {
   top: 12px;
 }
 
+/* Focus, as in the app and on GOV.UK: yellow round the control, then a dark ring. Yellow alone is
+   only 1.6:1 against white, so the dark ring is what stands out from the page (15.6:1 against
+   white, 14.2:1 against the pale purple), and the yellow from purple buttons (3.4:1). */
 :focus-visible {
-  outline: 3px solid #ffbf47;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+/* On purple the dark ring is only 2.8:1, so it goes inside and the yellow outside (3.4:1). The
+   sign-up form in the hero is a white card, so it keeps the usual ring. */
+.site-header :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible,
+.skip-link:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.hero .register-form :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+/* Faded text would fade the yellow to 3.0:1, so whatever holds the focus is shown in full */
+.nav-links a:focus-visible,
+.footer-grid p:focus-within,
+.footer-bottom:focus-within,
+.legal:focus-within {
+  opacity: 1;
 }
 
 /* Buttons */
@@ -203,7 +230,7 @@ p {
   margin-bottom: 18px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--purple-dark); /* white on it is 7.3:1; on a white tint it was 4.1:1 */
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -272,8 +299,9 @@ p {
 .field input:focus,
 .field select:focus {
   border-color: var(--purple);
-  outline: 3px solid rgba(95, 77, 239, 0.25);
-  outline-offset: 0;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus);
 }
 .register-form .btn {
   width: 100%;
@@ -701,7 +729,7 @@ details p {
 .legal {
   margin: 16px 0 0;
   font-size: 0.8125rem;
-  opacity: 0.8;
+  opacity: 0.9; /* 4.8:1 on the purple; 0.8 was 4.1:1 */
 }
 
 .footer-links {
