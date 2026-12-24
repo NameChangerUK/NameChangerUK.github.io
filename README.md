@@ -1,6 +1,6 @@
 # NameChangerUK.github.io
 
-The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It's a pre-launch page: it explains the service and collects people's interest until Name Changer opens.
+The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It explains the service and links to the app, where people make their free plan (Do it yourself). People ask for Done for you by emailing support@namechanger.co.uk (the "Request it by email" and "Email us" links, with the subject "Done for you"). The sign-up form collects people who'd like news and tips by email.
 
 ## Files
 
@@ -18,11 +18,11 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 
 ## Links to the app
 
-The app, where people make their plan, is at https://app.namechanger.co.uk (its own repo, name-changer-app). The site links to it from the home page (the hero, "How it will work" and the launch question in the FAQs), the footer, the box at the end of every guide (`CTA` in `_guides/build.py`), the top of the who-to-tell guide, and the deed poll page's "Next" box. If its address changes, change them all: `grep -rn app.namechanger.co.uk --include=*.html --include=*.py .`
+The app, where people make their plan, is at https://app.namechanger.co.uk (its own repo, name-changer-app). The site links to it from the "Make your plan" button in the header of every page, the home page (the hero, "How it works", the Do it yourself package, which is the app and free, the cost and "Can I start now?" questions in the FAQs, and the closing box), the footer, the box at the end of every guide (`CTA` in `_guides/build.py`), the top of the who-to-tell guide, and the deed poll page's "Next" box. If its address changes, change them all: `grep -rn app.namechanger.co.uk --include=*.html --include=*.py .`
 
 ## Guides
 
-The guides at `/guides/` are written to be found on Google by people looking to change their name. Each one is checked against GOV.UK, links to its GOV.UK sources, and ends with a register-interest box.
+The guides at `/guides/` are written to be found on Google by people looking to change their name. Each one is checked against GOV.UK, links to its GOV.UK sources, and ends with a box linking to the app.
 
 Don't edit the files in `guides/` directly. The text of each guide lives in `_guides/` (one file per guide, with its title, description and summary at the top, and `updated: YYYY-MM-DD` if it's changed since they were all last checked), and `_guides/build.py` wraps them in the site's header, footer and search data. After changing a guide, or the header or footer in `index.html`, rebuild them all:
 
@@ -46,9 +46,9 @@ Don't edit `deed-poll/index.html` directly: change `_pages/deed-poll.html` and r
 
 The deed poll's notes and the foot of the printed page show Name Changer's round icon, `images/deed-poll-icon.png`: `images/favicon.png` cut to a circle with clear corners, so it prints round.
 
-Its register-interest box is a copy of the home page's form (same Web3Forms key), and tells you a sign-up came from the deed poll page.
+Its sign-up form, for news and tips, is a copy of the home page's (same Web3Forms key), and tells you a sign-up came from the deed poll page.
 
-## The register-interest form
+## The sign-up form
 
 Sign-ups go through [Web3Forms](https://web3forms.com), which emails each one to hello@namechanger.co.uk, the address the Web3Forms account uses (log in there with it to see or change the form). That mail arrives in the support@ inbox through the catch-all (see Email below). The form's access key is the hidden `access_key` field in `index.html`. It's meant to be public, as it only lets people send to that inbox.
 
