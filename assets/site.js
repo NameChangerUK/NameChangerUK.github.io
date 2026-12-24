@@ -94,15 +94,20 @@ if (menu) {
     }
   });
 
-  // Close it after picking a link, or on clicking or tabbing away, so it never covers the page
-  menu.addEventListener("click", event => {
+  // Close it after picking a link, or on tapping or tabbing away, so it never covers the page.
+  // pointerdown, as iPhones don't send a click when you tap plain text.
+  header.addEventListener("click", event => {
     if (event.target.closest("a")) setOpen(false);
   });
-  document.addEventListener("click", event => {
-    if (!header.contains(event.target)) setOpen(false);
+  document.addEventListener("pointerdown", event => {
+    if (isOpen() && !header.contains(event.target)) setOpen(false);
   });
   header.addEventListener("focusout", event => {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
   });
-  matchMedia("(min-width: 641px)").addEventListener("change", () => setOpen(false));
+  // The same width as in site.css
+  const phone = matchMedia("(max-width: 640px)");
+  phone.addEventListener("change", () => {
+    if (!phone.matches) setOpen(false);
+  });
 }
