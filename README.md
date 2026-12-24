@@ -1,6 +1,6 @@
 # NameChangerUK.github.io
 
-The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It's a pre-launch page: it explains the service and collects people's interest until Name Changer opens.
+The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It explains the service and links to the app, where people make their free plan (Do it yourself). People ask for Done for you by emailing support@namechanger.co.uk (the "Request it by email" and "Email us" links, with the subject "Done for you"). The register-interest form still collects sign-ups.
 
 ## Files
 
@@ -18,7 +18,7 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 
 ## Links to the app
 
-The app, where people make their plan, is at https://app.namechanger.co.uk (its own repo, name-changer-app). The site links to it from the home page (the hero, "How it will work", the Do it yourself package, which is the app and free, and the cost and launch questions in the FAQs), the footer, the box at the end of every guide (`CTA` in `_guides/build.py`), the top of the who-to-tell guide, and the deed poll page's "Next" box. If its address changes, change them all: `grep -rn app.namechanger.co.uk --include=*.html --include=*.py .`
+The app, where people make their plan, is at https://app.namechanger.co.uk (its own repo, name-changer-app). The site links to it from the home page (the hero, "How it works", the Do it yourself package, which is the app and free, and the cost and "Can I start now?" questions in the FAQs), the footer, the box at the end of every guide (`CTA` in `_guides/build.py`), the top of the who-to-tell guide, and the deed poll page's "Next" box. If its address changes, change them all: `grep -rn app.namechanger.co.uk --include=*.html --include=*.py .`
 
 ## Guides
 
