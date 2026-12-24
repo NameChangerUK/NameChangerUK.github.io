@@ -4,7 +4,7 @@
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-// Register-interest form.
+// Sign-up form, for news and tips by email.
 // The form's data-endpoint is Web3Forms, which emails each sign-up to hello@namechanger.co.uk (the
 // address its account uses); the Google Workspace catch-all delivers that to support@.
 // Without an endpoint, it would open the visitor's email app with a pre-filled message instead.
@@ -14,6 +14,7 @@ const CONTACT_EMAIL = "support@namechanger.co.uk";
 if (form) {
   const status = document.getElementById("register-status");
   const button = form.querySelector('button[type="submit"]');
+  const buttonLabel = button.textContent;
 
   const showStatus = html => {
     status.innerHTML = "<p>" + html + "</p>";
@@ -35,13 +36,13 @@ if (form) {
 
     if (!endpoint) {
       const body =
-        "Hello Name Changer,\n\nPlease let me know when you launch.\n\n" +
+        "Hello Name Changer,\n\nPlease email me news and tips.\n\n" +
         "Name: " + name + "\n" +
         "Email: " + email + "\n" +
         (reason ? "Changing my name because: " + reason + "\n" : "");
       window.location.href =
         "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("Register my interest") +
+        "?subject=" + encodeURIComponent("Get updates") +
         "&body=" + encodeURIComponent(body);
       showStatus(
         "Almost done. Your email app should open with your details filled in: press " +
@@ -64,12 +65,12 @@ if (form) {
         throw new Error("Form service replied " + response.status);
       }
       form.reset();
-      showStatus("Thanks! You're on the list. We'll email you as soon as Name Changer opens.");
+      showStatus("Thanks! You're on the list. We'll email you news and tips about Name Changer.");
     } catch (error) {
       showStatus("Sorry, that didn't send. Please try again, or email us at " + emailLink + ".");
     } finally {
       button.disabled = false;
-      button.textContent = "Register my interest";
+      button.textContent = buttonLabel;
     }
   });
 }
