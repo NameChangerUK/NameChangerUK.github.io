@@ -7,7 +7,7 @@ The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub 
 - `index.html`: the home page.
 - `privacy-policy.html`: the privacy policy. Update it if you start collecting different information or use a new service provider (for example a form service or mailing-list tool).
 - `assets/site.css`: all the styles. Colours are set at the top (`--purple` is the brand colour).
-- `assets/site.js`: the copyright year and the register-interest form.
+- `assets/site.js`: the copyright year, the sign-up form and the phone menu.
 - `assets/fonts/`: Open Sans, hosted on the site itself (SIL Open Font License).
 - `images/`: the logo, icons and photos. The brand files (`name-changer-logo*.png`, `meta-cover.png`, `favicon.png` and so on) are kept here at full size.
 - `_originals/`: full-size testimonial photos (`kat.jpg`, `maxx.jpg`). Folders starting with `_` aren't published.
