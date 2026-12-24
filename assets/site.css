@@ -529,6 +529,9 @@ p {
   font-size: 0.9375rem;
   color: var(--muted);
 }
+.package-start {
+  margin: 20px 0 0;
+}
 .packages-note {
   max-width: 44em;
   margin: 28px auto 0;
