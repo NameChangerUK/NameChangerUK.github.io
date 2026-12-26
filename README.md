@@ -1,6 +1,8 @@
 # NameChangerUK.github.io
 
-The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It explains the service and links to the app, where people make their free plan (Do it yourself). People ask for Done for you by emailing support@namechanger.co.uk (the "Request it by email" and "Email us" links, with the subject "Done for you"). The sign-up form collects people who'd like news and tips by email.
+The website at [namechanger.co.uk](https://namechanger.co.uk), served by GitHub Pages. It explains the service and links to the app, where people make their free plan. The sign-up form collects people who'd like news and tips by email.
+
+Done for you (sending people's letters for them, from £50) was taken off the site on 26 December 2026, before anyone had asked for it. The app's own checked sources show that the nine organisations it covered take a name change by online form, app or phone, or, for DVLA, its own form with original proof. Its research on 429 organisations found that those still using post, such as pension schemes and investment platforms, mostly want originals or certified copies. So the promise to send letters "with your proof" couldn't be kept. Any paid service that comes back needs to fit how organisations actually take a name change.
 
 ## Files
 
