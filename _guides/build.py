@@ -125,11 +125,6 @@ CTA = """<aside class="cta-box">
     proof each one needs. What you type stays on your device.
   </p>
   <a class="btn btn-primary" href="https://app.namechanger.co.uk/">Make my plan</a>
-  <p class="cta-more">
-    Want us to do the admin? Name Changer can prepare the paperwork for everyone who needs to know
-    your new name, and send most of it for you.
-    <a href="mailto:support@namechanger.co.uk?subject=Done%20for%20you">Email us</a> to ask for it.
-  </p>
 </aside>
 """
 
