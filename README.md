@@ -16,7 +16,7 @@ Done for you (sending people's letters for them, from £50) was taken off the si
 - `sign-up.html`, `log-in.html`, `terms-conditions.html`: old addresses that now redirect to the home page, so old links still work.
 - `guides/`: the name change guides, built from `_guides/` (see below).
 - `deed-poll/`: the free deed poll maker, built from `_pages/deed-poll.html` with its own `assets/deed-poll.css` and `assets/deed-poll.js` (see below).
-- `404.html`, `robots.txt`, `sitemap.xml`: the not-found page and files for search engines.
+- `404.html`, `robots.txt`, `sitemap.xml`: the not-found page and files for search engines. When a page's wording changes, set its `lastmod` in `sitemap.xml` to that day: Google only trusts the dates if they're kept accurate.
 
 ## Links to the app
 
